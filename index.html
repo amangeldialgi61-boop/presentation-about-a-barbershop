@@ -1,0 +1,1862 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ASPAN Barber Shop — Интерактивті Презентация (12 бет)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-obsidian: #0B0B0D;
+      --bg-charcoal: #141418;
+      --gold: #D4AF37;
+      --gold-champagne: #F0D27A;
+      --gold-muted: rgba(212, 175, 55, 0.16);
+      --ivory: #F5F3EE;
+      --muted-gray: #9E9DA4;
+      --glass-bg: rgba(20, 20, 24, 0.72);
+      --glass-border: rgba(212, 175, 55, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background-color: var(--bg-obsidian);
+      color: var(--ivory);
+      font-family: 'Manrope', sans-serif;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .font-serif-editorial {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    /* Ambient Luxury Grid & Morphing Geometric Background */
+    .ambient-grid {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(212, 175, 55, 0.032) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(212, 175, 55, 0.032) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(circle at center, black 35%, transparent 88%);
+      -webkit-mask-image: radial-gradient(circle at center, black 35%, transparent 88%);
+    }
+
+    .ambient-orb {
+      position: fixed;
+      pointer-events: none;
+      z-index: 0;
+      filter: blur(90px);
+      transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-radius 1.2s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 1.2s ease;
+    }
+
+    .morph-frame {
+      position: fixed;
+      z-index: 1;
+      pointer-events: none;
+      border: 1px solid rgba(212, 175, 55, 0.18);
+      box-shadow: inset 0 0 50px rgba(212, 175, 55, 0.03);
+      transition: all 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .morph-ring {
+      position: fixed;
+      z-index: 1;
+      pointer-events: none;
+      border: 1px dashed rgba(240, 210, 122, 0.14);
+      transition: all 1.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Slides Viewport */
+    .slides-viewport {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      z-index: 10;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4.8rem 1rem 5rem;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translate3d(0, 34px, 0) scale(0.965);
+      transition: opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.78s cubic-bezier(0.22, 1, 0.36, 1),
+                  visibility 0.78s;
+    }
+
+    .slide.active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    .slide.prev {
+      opacity: 0;
+      visibility: hidden;
+      transform: translate3d(0, -34px, 0) scale(1.025);
+    }
+
+    /* Staggered Entrance Animations */
+    .stagger-item {
+      opacity: 0;
+      transform: translate3d(0, 20px, 0) scale(0.975);
+      transition: opacity 0.58s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .slide.active .stagger-item {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    .slide.active .stagger-1 { transition-delay: 0.05s; }
+    .slide.active .stagger-2 { transition-delay: 0.12s; }
+    .slide.active .stagger-3 { transition-delay: 0.19s; }
+    .slide.active .stagger-4 { transition-delay: 0.26s; }
+    .slide.active .stagger-5 { transition-delay: 0.33s; }
+    .slide.active .stagger-6 { transition-delay: 0.40s; }
+
+    /* Luxury Glass Cards */
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.32s ease,
+                  background 0.32s ease,
+                  box-shadow 0.42s ease;
+    }
+
+    .glass-card:hover {
+      border-color: rgba(212, 175, 55, 0.44);
+      background: rgba(26, 26, 32, 0.85);
+      transform: translate3d(0, -2px, 0);
+      box-shadow: 0 18px 36px -14px rgba(0, 0, 0, 0.75);
+    }
+
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #FFF0BE 0%, #F0D27A 42%, #D4AF37 78%, #9C751D 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .gold-btn {
+      background: linear-gradient(135deg, #F0D27A 0%, #D4AF37 55%, #B28824 100%);
+      color: #0B0B0D;
+      font-weight: 800;
+      box-shadow: 0 10px 26px -6px rgba(212, 175, 55, 0.35);
+      transition: all 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .gold-btn:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+      box-shadow: 0 14px 32px -6px rgba(212, 175, 55, 0.5);
+    }
+
+    /* Interactive Tabs & Pills */
+    .pill-btn {
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .pill-btn.active-pill {
+      background: linear-gradient(135deg, #F0D27A, #D4AF37);
+      color: #0B0B0D;
+      border-color: #F0D27A;
+      font-weight: 800;
+      box-shadow: 0 8px 20px -4px rgba(212, 175, 55, 0.35);
+    }
+
+    /* Master Focus Cards */
+    .level-card {
+      cursor: pointer;
+      transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .level-card.selected {
+      background: linear-gradient(155deg, rgba(212, 175, 55, 0.2), rgba(20, 20, 24, 0.92));
+      border-color: #D4AF37;
+      transform: translate3d(0, -6px, 0) scale(1.025);
+      box-shadow: 0 22px 44px -12px rgba(212, 175, 55, 0.28);
+    }
+
+    /* Scrollable Inner Slide Container */
+    .slide-scroll {
+      max-height: 100%;
+      overflow-y: auto;
+      scrollbar-width: none;
+    }
+    .slide-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* Form Inputs */
+    .luxury-input {
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #F5F3EE;
+      transition: border-color 0.28s ease, background 0.28s ease, box-shadow 0.28s ease;
+    }
+    .luxury-input:focus {
+      outline: none;
+      border-color: #D4AF37;
+      background: rgba(255, 255, 255, 0.08);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.16);
+    }
+    .luxury-input option {
+      background-color: #141418;
+      color: #F5F3EE;
+    }
+
+    /* Morph Refresh Animation */
+    @keyframes cardMorphIn {
+      0% { opacity: 0.4; transform: scale(0.98) translateY(6px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .morph-in {
+      animation: cardMorphIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* FAQ Accordion */
+    .faq-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+      opacity: 0;
+    }
+    .faq-item.open .faq-body {
+      max-height: 220px;
+      opacity: 1;
+    }
+    .faq-item.open .faq-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Custom Range Slider */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: rgba(255, 255, 255, 0.12);
+      height: 6px;
+      border-radius: 999px;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #F0D27A, #D4AF37);
+      cursor: pointer;
+      box-shadow: 0 0 12px rgba(212, 175, 55, 0.6);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#D4AF37] selection:text-[#0B0B0D]">
+
+  <!-- Ambient Layers & Morphing Background Geometry -->
+  <div class="ambient-grid"></div>
+  <div id="orbPrimary" class="ambient-orb w-[340px] h-[340px] sm:w-[560px] sm:h-[560px] rounded-full" style="background: radial-gradient(circle, rgba(212,175,55,0.22) 0%, rgba(212,175,55,0) 70%); top: 8%; left: 52%;"></div>
+  <div id="orbSecondary" class="ambient-orb w-[280px] h-[280px] sm:w-[460px] sm:h-[460px] rounded-full" style="background: radial-gradient(circle, rgba(166,124,30,0.16) 0%, rgba(11,11,13,0) 70%); bottom: 6%; left: 6%;"></div>
+  <div id="morphFrame" class="morph-frame hidden md:block" style="width: 450px; height: 450px; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(45deg); border-radius: 36px;"></div>
+  <div id="morphRing" class="morph-ring hidden lg:block" style="width: 640px; height: 640px; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(0deg); border-radius: 50%;"></div>
+
+  <!-- Top HUD Header -->
+  <header class="fixed top-0 left-0 right-0 z-40 px-3 sm:px-7 py-3 flex items-center justify-between bg-gradient-to-b from-[#0B0B0D]/90 to-transparent">
+    <!-- Left: Brand & Current Slide Title -->
+    <div class="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
+      <button onclick="goToSlide(0)" class="flex items-center gap-2.5 text-left group focus:outline-none shrink-0">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-[#F0D27A] to-[#9A721C] flex items-center justify-center text-[#0B0B0D] font-black text-base sm:text-lg shadow-lg shadow-[#D4AF37]/20 transition-transform duration-300 group-hover:scale-105">
+          A
+        </div>
+        <div>
+          <div class="font-extrabold tracking-wider text-xs sm:text-sm text-[#F5F3EE] flex items-center gap-1.5">
+            ASPAN
+            <span class="hidden md:inline-block text-[9px] uppercase tracking-[0.2em] px-2 py-0.5 rounded-full bg-[#D4AF37]/15 text-[#F0D27A] border border-[#D4AF37]/30">Barber Shop</span>
+          </div>
+          <div id="headerSlideTitle" class="text-[10px] sm:text-[11px] text-[#D4AF37] font-semibold truncate max-w-[140px] sm:max-w-[230px]">
+            01 • Басты бет
+          </div>
+        </div>
+      </button>
+    </div>
+
+    <!-- Right HUD Controls -->
+    <div class="flex items-center gap-1.5 sm:gap-2">
+      <!-- All 12 Pages Drawer Toggle -->
+      <button onclick="toggleDrawer()" class="px-2.5 sm:px-3.5 py-2 rounded-xl glass-card text-[11px] sm:text-xs font-bold flex items-center gap-1.5 text-[#F0D27A] border-[#D4AF37]/30 hover:border-[#D4AF37]">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h10"/></svg>
+        <span>Барлық 12 бет</span>
+      </button>
+
+      <!-- Fullscreen Toggle -->
+      <button onclick="toggleFullscreen()" class="p-2 rounded-xl glass-card text-[#F5F3EE] hidden sm:flex" title="Толық экран">
+        <svg class="w-4 h-4 text-[#D4AF37]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
+      </button>
+
+      <!-- Slide Counter -->
+      <div class="px-2.5 sm:px-3.5 py-2 rounded-xl bg-[#141418] border border-[#D4AF37]/25 text-xs font-extrabold tracking-widest">
+        <span id="currentSlideNum" class="text-[#F0D27A]">01</span>
+        <span class="text-white/25 mx-0.5">/</span>
+        <span class="text-[#9E9DA4]">12</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Quick 12-Slide Navigator Drawer -->
+  <div id="slidesDrawer" class="fixed inset-0 z-50 hidden">
+    <div onclick="toggleDrawer()" class="absolute inset-0 bg-black/75 backdrop-blur-sm"></div>
+    <div class="relative z-10 max-w-3xl mx-auto mt-16 mx-4 sm:mx-auto glass-card rounded-3xl p-5 sm:p-6 border-[#D4AF37]/40 shadow-2xl morph-in">
+      <div class="flex items-center justify-between pb-3.5 mb-4 border-b border-white/10">
+        <div>
+          <div class="text-[11px] uppercase tracking-[0.22em] text-[#D4AF37] font-bold">Жылдам навигация</div>
+          <h3 class="text-lg sm:text-xl font-extrabold text-[#F5F3EE]">ASPAN Barber Shop — Барлық 12 бет</h3>
+        </div>
+        <button onclick="toggleDrawer()" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/15 flex items-center justify-center text-[#F5F3EE] font-bold">✕</button>
+      </div>
+      <div id="drawerGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5 max-h-[65vh] overflow-y-auto pr-1"></div>
+    </div>
+  </div>
+
+  <!-- Article Reader Modal (for Slide 11) -->
+  <div id="articleModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <div onclick="closeArticleModal()" class="absolute inset-0 bg-black/80 backdrop-blur-sm"></div>
+    <div class="relative z-10 max-w-xl w-full glass-card rounded-3xl p-6 sm:p-7 border-[#D4AF37]/40 shadow-2xl morph-in">
+      <div class="flex items-center justify-between mb-3">
+        <span id="modalArticleTag" class="text-[11px] uppercase tracking-wider px-3 py-1 rounded-full bg-[#D4AF37]/15 text-[#F0D27A] font-bold">Стиль гиді</span>
+        <button onclick="closeArticleModal()" class="w-8 h-8 rounded-xl bg-white/5 hover:bg-white/15 flex items-center justify-center text-sm font-bold">✕</button>
+      </div>
+      <h3 id="modalArticleTitle" class="text-xl sm:text-2xl font-extrabold text-[#F5F3EE] mb-3"></h3>
+      <p id="modalArticleBody" class="text-xs sm:text-sm text-[#F5F3EE]/85 leading-relaxed mb-5"></p>
+      <div class="flex justify-end gap-2.5">
+        <button onclick="closeArticleModal()" class="px-4 py-2 rounded-xl bg-white/5 text-xs font-bold hover:bg-white/10">Жабу</button>
+        <button onclick="closeArticleModal(); goToSlide(11);" class="gold-btn px-5 py-2 rounded-xl text-xs">Шеберге жазылу →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Global Toast Notification -->
+  <div id="globalToast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-2xl bg-[#141418] border border-[#D4AF37] text-xs sm:text-sm font-bold text-[#F0D27A] shadow-2xl"></div>
+
+  <!-- MAIN 12-SLIDE VIEWPORT -->
+  <main class="slides-viewport">
+
+    <!-- SLIDE 01: Басты бет (ASPAN Barber Shop) -->
+    <section class="slide active" data-index="0">
+      <div class="slide-scroll w-full max-w-5xl mx-auto text-center px-2">
+        <div class="stagger-item stagger-1 inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-[#D4AF37]/14 border border-[#D4AF37]/35 text-[#F0D27A] text-xs sm:text-sm font-bold mb-4">
+          <span class="w-2 h-2 rounded-full bg-[#D4AF37] animate-pulse"></span>
+          Қазақстандағы үздік барбершоп • 5 қала желісі
+        </div>
+
+        <h1 class="stagger-item stagger-2 font-serif-editorial text-5xl sm:text-7xl md:text-8xl font-bold tracking-tight leading-[1.02] mb-4">
+          <span class="gold-gradient-text">ASPAN</span> <span class="text-[#F5F3EE]">Barber Shop</span>
+        </h1>
+
+        <p class="stagger-item stagger-3 text-sm sm:text-lg md:text-xl text-[#F5F3EE]/85 font-normal max-w-2xl mx-auto mb-6 leading-relaxed">
+          Ерлер стилінің жаңа стандарты: классикалық шеберлік, корольдік қырыну, ASPAN ИИ-Кеңесші және 5 қаладағы мінсіз сервис кеңістігі.
+        </p>
+
+        <!-- Highlight Badges -->
+        <div class="stagger-item stagger-4 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mb-7 text-xs sm:text-sm">
+          <div class="px-4 py-2.5 rounded-2xl bg-[#D4AF37]/18 border border-[#D4AF37]/45 text-[#F0D27A] font-extrabold">
+            🎁 Алғашқы келуге 20% жеңілдік
+          </div>
+          <div class="glass-card px-4 py-2.5 rounded-2xl flex items-center gap-2 font-bold">
+            <span class="text-[#F0D27A]">★ 5,0</span>
+            <span>2GIS & Яндекс рейтингі</span>
+          </div>
+          <div class="glass-card px-4 py-2.5 rounded-2xl flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-[#4ADE80]"></span>
+            <span>Ашық: 10:00 – 21:00</span>
+          </div>
+          <div class="glass-card px-4 py-2.5 rounded-2xl text-[#9E9DA4]">
+            Алматы, Абай даңғылы, 40
+          </div>
+        </div>
+
+        <!-- Primary CTAs -->
+        <div class="stagger-item stagger-5 flex flex-wrap items-center justify-center gap-3.5">
+          <button onclick="goToSlide(11)" class="gold-btn px-7 py-3.5 rounded-2xl text-sm sm:text-base flex items-center gap-2">
+            <span>Қазір жазылу</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+          </button>
+          <button onclick="nextSlide()" class="px-6 py-3.5 rounded-2xl glass-card text-[#F5F3EE] font-bold text-sm sm:text-base border-[#D4AF37]/30 hover:border-[#D4AF37]">
+            Презентацияны бастау →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 02: 5 Қала желісі (Қазақстан бойынша) -->
+    <section class="slide" data-index="1">
+      <div class="slide-scroll w-full max-w-5xl mx-auto px-2">
+        <div class="text-center mb-5 sm:mb-7">
+          <span class="stagger-item stagger-1 text-xs uppercase tracking-[0.25em] text-[#D4AF37] font-bold">02 • 5 Қала желісі • Жалпы: 800 м² / 40 кресло</span>
+          <h2 class="stagger-item stagger-2 text-2xl sm:text-4xl md:text-5xl font-extrabold mt-1.5">Қазақстан бойынша 5 филиал</h2>
+          <p class="stagger-item stagger-3 text-xs sm:text-sm text-[#9E9DA4] mt-1.5">Барлық 5 қалада бірыңғай премиум стандарт: әр филиалда 160 м² аумақ және 8 кәсіби кресло</p>
+        </div>
+
+        <!-- 5 Cities Selector -->
+        <div class="stagger-item stagger-3 flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 mb-5" id="citySelectorRow"></div>
+
+        <!-- Morphing City Detail Card -->
+        <div id="cityDetailCard" class="stagger-item stagger-4 glass-card rounded-3xl p-5 sm:p-7 border-[#D4AF37]/40 max-w-3xl mx-auto">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4 mb-5">
+            <div>
+              <div class="flex items-center gap-2 mb-1">
+                <span id="cityTag" class="px-3 py-0.5 rounded-full bg-[#D4AF37] text-[#0B0B0D] text-[10px] font-extrabold uppercase tracking-wider">Флагман</span>
+                <span class="text-xs text-[#F0D27A] font-bold">★ 5,0 рейтинг (2GIS & Яндекс)</span>
+              </div>
+              <h3 id="cityHeading" class="text-2xl sm:text-3xl font-extrabold text-[#F5F3EE]">Алматы — Бас филиал</h3>
+            </div>
+            <button onclick="bookCurrentCity()" class="gold-btn shrink-0 px-5 py-2.5 rounded-xl text-xs sm:text-sm">
+              Осы қалаға жазылу →
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
+            <div class="p-3.5 rounded-2xl bg-white/[0.03] border border-white/10 col-span-2">
+              <div class="text-[10px] uppercase tracking-wider text-[#9E9DA4] mb-1">Мекенжайы</div>
+              <div id="cityAddr" class="text-xs sm:text-sm font-extrabold text-[#F5F3EE]">Алматы қ., Абай даңғылы, 40</div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-white/[0.03] border border-white/10">
+              <div class="text-[10px] uppercase tracking-wider text-[#9E9DA4] mb-1">Аумағы</div>
+              <div id="cityArea" class="text-base sm:text-lg font-extrabold text-[#F0D27A]">160 м²</div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-white/[0.03] border border-white/10">
+              <div class="text-[10px] uppercase tracking-wider text-[#9E9DA4] mb-1">Кресло саны</div>
+              <div id="cityChairs" class="text-base sm:text-lg font-extrabold text-[#F0D27A]">8 кресло</div>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#9E9DA4]">
+            <p id="cityNote">Кең VIP күту аймағы, арнайы тегін автотұрақ және толық SPA күтім бөлмесі бар флагмандық кеңістік.</p>
+            <span class="shrink-0 text-[#F5F3EE] font-semibold">🕒 10:00 – 21:00</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 03: Кеңістік және Сандар -->
+    <section class="slide" data-index="2">
+      <div class="slide-scroll w-full max-w-5xl mx-auto px-2">
+        <div class="text-center mb-6 sm:mb-8">
+          <span class="stagger-item stagger-1 text-xs uppercase tracking-[0.25em] text-[#D4AF37] font-bold">03 • Кеңістік және Сандар</span>
+          <h2 class="stagger-item stagger-2 text-2xl sm:text-4xl md:text-5xl font-extrabold mt-1.5">Сенім мен сапа көрсеткіштері</h2>
+        </div>
+
+        <!-- 5 Animated Count-up Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 mb-6">
+          <div class="stagger-item stagger-2 glass-card rounded-3xl p-4 sm:p-5 text-center border-[#D4AF37]/30">
+            <div class="text-3xl sm:text-4xl font-extrabold gold-gradient-text mb-1">
+              <span class="count-up" data-target="5.0" data-decimals="1">0,0</span>
+            </div>
+            <div class="font-bold text-xs sm:text-sm">2GIS & Яндекс</div>
+            <div class="text-[11px] text-[#9E9DA4] mt-0.5">Жоғары рейтинг</div>
+          </div>
+
+          <div class="stagger-item stagger-3 glass-card rounded-3xl p-4 sm:p-5 text-center">
+            <div class="text-3xl sm:text-4xl font-extrabold gold-gradient-text mb-1">
+              <span class="count-up" data-target="160" data-decimals="0">0</span><span class="text-lg ml-0.5">м²</span>
+            </div>
+            <div class="font-bold text-xs sm:text-sm">Стиль аумағы</div>
+            <div class="text-[11px] text-[#9E9DA4] mt-0.5">Флагман кеңістік</div>
+          </div>
+
+          <div class="stagger-item stagger-4 glass-card rounded-3xl p-4 sm:p-5 text-center">
+            <div class="text-3xl sm:text-4xl font-extrabold gold-gradient-text mb-1">
+              <span class="count-up" data-target="8" data-decimals="0">0</span>
+            </div>
+            <div class="font-bold text-xs sm:text-sm">Кәсіби кресло</div>
+            <div class="text-[11px] text-[#9E9DA4] mt-0.5">Премиум жабдық</div>
+          </div>
+
+          <div class="stagger-item stagger-5 glass-card rounded-3xl p-4 sm:p-5 text-center">
+            <div class="text-3xl sm:text-4xl font-extrabold gold-gradient-text mb-1">
+              <span class="count-up" data-target="5" data-decimals="0">0</span>
+            </div>
+            <div class="font-bold text-xs sm:text-sm">Қала желісі</div>
+            <div class="text-[11px] text-[#9E9DA4] mt-0.5">Қазақстан бойынша</div>
+          </div>
+
+          <div class="stagger-item stagger-6 glass-card rounded-3xl p-4 sm:p-5 text-center col-span-2 sm:col-span-1 border-[#D4AF37]/30">
+            <div class="text-3xl sm:text-4xl font-extrabold gold-gradient-text mb-1">
+              <span class="count-up" data-target="10" data-decimals="0">0</span><span class="text-lg ml-0.5">%</span>
+            </div>
+            <div class="font-bold text-xs sm:text-sm">Кешбэк бонус</div>
+            <div class="text-[11px] text-[#9E9DA4] mt-0.5">Әр келу сайын</div>
+          </div>
+        </div>
+
+        <!-- Atmospheric Interior Highlights -->
+        <div class="stagger-item stagger-6 grid grid-cols-1 md:grid-cols-3 gap-3.5">
+          <div class="glass-card rounded-2xl p-4 flex items-start gap-3">
+            <div class="w-10 h-10 rounded-xl bg-[#D4AF37]/15 text-[#F0D27A] flex items-center justify-center text-lg shrink-0">🅿️</div>
+            <div>
+              <h4 class="font-bold text-sm">Арнайы автотұрақ</h4>
+              <p class="text-xs text-[#9E9DA4] mt-0.5">Қонақтарға арналған ыңғайлы және қауіпсіз тұрақ аймағы.</p>
+            </div>
+          </div>
+          <div class="glass-card rounded-2xl p-4 flex items-start gap-3">
+            <div class="w-10 h-10 rounded-xl bg-[#D4AF37]/15 text-[#F0D27A] flex items-center justify-center text-lg shrink-0">💺</div>
+            <div>
+              <h4 class="font-bold text-sm">Премиум жабдықтар</h4>
+              <p class="text-xs text-[#9E9DA4] mt-0.5">Эргономикалық барбер креслолары мен стерильді кәсіби құралдар.</p>
+            </div>
+          </div>
+          <div class="glass-card rounded-2xl p-4 flex items-start gap-3">
+            <div class="w-10 h-10 rounded-xl bg-[#D4AF37]/15 text-[#F0D27A] flex items-center justify-center text-lg shrink-0">☕</div>
+            <div>
+              <h4 class="font-bold text-sm">Ерлер атмосферасы</h4>
+              <p class="text-xs text-[#9E9DA4] mt-0.5">Жайлы lounge аймақ, сусындар және уақытты тиімді өткізу.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 04: Шеберлер деңгейлері (3 санат) -->
+    <section class="slide" data-index="3">
+      <div class="slide-scroll w-full max-w-5xl mx-auto px-2">
+        <div class="text-center mb-6">
+          <span class="stagger-item stagger-1 text-xs uppercase tracking-[0.25em] text-[#D4AF37] font-bold">04 • Шеберлер деңгейлері</span>
+          <h2 class="stagger-item stagger-2 text-2xl sm:text-4xl md:text-5xl font-extrabold mt-1.5">Үш кәсіби санат</h2>
+          <p class="stagger-item stagger-3 text-xs sm:text-sm text-[#9E9DA4] mt-1.5">Санатты таңдап, ерекшеліктері мен бағытын салыстырыңыз</p>
+        </div>
+
+        <div class="stagger-item stagger-3 grid grid-cols-1 md:grid-cols-3 gap-4 mb-5">
+          <!-- Category 0 -->
+          <div onclick="selectMasterLevel(0)" id="levelCard0" class="level-card glass-card rounded-3xl p-5 sm:p-6">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-white/10">01 санат</span>
+              <span class="text-xs text-[#F0D27A] font-bold">Базалық формат</span>
+            </div>
+            <h3 class="text-xl sm:text-2xl font-extrabold mb-2">Тағылымдамашы</h3>
+            <p class="text-xs sm:text-sm text-[#9E9DA4] leading-relaxed mb-3">
+              Базалық күтім, классикалық шаш қию және аға шеберлердің тікелей бақылауындағы кепілдендірілген сапа.
+            </p>
+            <div class="text-xs text-[#F0D27A] font-bold">✓ Қолжетімді баға • Бақылаудағы сапа</div>
+          </div>
+
+          <!-- Category 1 -->
+          <div onclick="selectMasterLevel(1)" id="levelCard1" class="level-card selected glass-card rounded-3xl p-5 sm:p-6">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-[#D4AF37] text-[#0B0B0D]">02 санат • Танымал</span>
+              <span class="text-xs text-[#F0D27A] font-bold">Стандарт</span>
+            </div>
+            <h3 class="text-xl sm:text-2xl font-extrabold mb-2">Барбер</h3>
+            <p class="text-xs sm:text-sm text-[#F5F3EE]/85 leading-relaxed mb-3">
+              Заманауи фейд, кроп және классикалық қию техникалары, сақалды бет пішініне сай дәл геометриямен сәндеу.
+            </p>
+            <div class="text-xs text-[#F0D27A] font-bold">✓ Заманауи стиль • Дәл геометрия</div>
+          </div>
+
+          <!-- Category 2 -->
+          <div onclick="selectMasterLevel(2)" id="levelCard2" class="level-card glass-card rounded-3xl p-5 sm:p-6">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-white/10">03 санат</span>
+              <span class="text-xs text-[#F0D27A] font-bold">VIP Сарапшы</span>
+            </div>
+            <h3 class="text-xl sm:text-2xl font-extrabold mb-2">Аға барбер</h3>
+            <p class="text-xs sm:text-sm text-[#9E9DA4] leading-relaxed mb-3">
+              Күрделі стильдер, корольдік қырыну (ыстық орамал), SPA бағдарламалар және жеке образ таңдау сарапшысы.
+            </p>
+            <div class="text-xs text-[#F0D27A] font-bold">✓ Жеке образ подбор • Топ-тәжірибе</div>
+          </div>
+        </div>
+
+        <div class="stagger-item stagger-4 glass-card rounded-2xl p-4 sm:p-5 border-[#D4AF37]/35 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div id="levelFocusTitle" class="text-xs uppercase tracking-wider text-[#F0D27A] font-bold">Таңдалған санат: Барбер</div>
+            <p id="levelFocusDesc" class="text-xs sm:text-sm text-[#F5F3EE]/85 mt-0.5">
+              Күнделікті мінсіз образға арналған заманауи және классикалық қию, сақал сәндеу шебері.
+            </p>
+          </div>
+          <button onclick="goToSlide(4)" class="gold-btn shrink-0 px-5 py-2.5 rounded-xl text-xs sm:text-sm">
+            Шеберлерді көру →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 05: Біздің шеберлер (Команда витринасы — 20 шебер) -->
+    <section class="slide" data-index="4">
+      <div class="slide-scroll w-full max-w-5xl mx-auto px-2">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-4">
+          <div>
+            <span class="stagger-item stagger-1 text-xs uppercase tracking-[0.25em] text-[#D4AF37] font-bold">05 • Біздің шеберлер (20 кәсіби барбер)</span>
+            <h2 class="stagger-item stagger-2 text-2xl sm:text-4xl font-extrabold mt-1">5 қаланың команда витринасы</h2>
+          </div>
+
+          <!-- City Filter for Barbers -->
+          <div class="stagger-item stagger-3 flex flex-wrap gap-1.5" id="barberCityFilters"></div>
+        </div>
+
+        <!-- Barbers Grid (Compact scrollable grid for all 20 barbers) -->
+        <div id="barbersGrid" class="stagger-item stagger-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 max-h-[54vh] overflow-y-auto pr-1"></div>
+      </div>
+    </section>
+
+    <!-- SLIDE 06: Қызметтер мәзірі (Барлық 10 қызмет) -->
+    <section class="slide" data-index="5">
+      <div class="slide-scroll w-full max-w-5xl mx-auto px-2">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-4">
+          <div>
+            <span class="stagger-item stagger-1 text-xs uppercase tracking-[0.25em] text-[#D4AF37] font-bold">06 • Қызметтер мәзірі (10 қызмет)</span>
+            <h2 class="stagger-item stagger-2 text-2xl sm:text-4xl font-extrabold mt-1">Барберлік және SPA қызметтер</h2>
+          </div>
+
+          <!-- Category Filter -->
+          <div class="stagger-item stagger-3 flex flex-wrap gap-1.5" id="serviceFilterTabs">
+            <button onclick="filterServices('all')" data-cat="all" class="pill-btn active-pill px-3 py-1.5 rounded-xl border border-white/15 text-xs">Барлығы (10)</button>
+            <button onclick="filterServices('hair')" data-cat="hair" class="pill-btn glass-card px-3 py-1.5 rounded-xl text-xs font-bold">Шаш және сақал</button>
+            <button onclick="filterServices('spa')" data-cat="spa" class="pill-btn glass-card px-3 py-1.5 rounded-xl text-xs font-bold">VIP & SPA</button>
+            <button onclick="filterServices('family')" data-cat="family" class="pill-btn glass-card px-3 py-1.5 rounded-xl text-xs font-bold">Отбасылық</button>
+          </div>
+        </div>
+
+        <div id="servicesGrid" class="stagger-item stagger-4 grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+      </div>
+    </section>
+
+    <!-- SLIDE 07: Премиум косметика және Себет (NEW) -->
+    <section class="slide" data-index="6">
+      <div class="slide-scroll w-full max-w-5xl mx-auto px-2">
+        <div class="mb-4">
+          <span class="stagger-item stagger-1 text-xs uppercase tracking-[0.25em] text-[#D4AF37] font-bold">07 • Премиум косметика және Себет</span>
+          <h2 class="stagger-item stagger-2 text-2xl sm:text-4xl font-extrabold mt-1">Ерлер күтімі дүкені & 10% Кешбэк</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+          <!-- Products List (7 cols) -->
+          <div id="productsGrid" class="lg:col-span-7 stagger-item stagger-3 grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+          <!-- Live Mini-Cart & Checkout (5 cols) -->
+          <div class="lg:col-span-5 stagger-item stagger-4 glass-card rounded-3xl p-5 border-[#D4AF37]/40">
+            <div class="flex items-center justify-between pb-3 mb-3 border-b border-white/10">
+              <div class="flex items-center gap-2">
+                <span class="text-lg">🛍️</span>
+                <h3 class="font-extrabold text-base">Менің себетім</h3>
+              </div>
+              <span id="cartCountBadge" class="text-xs px-2.5 py-0.5 rounded-full bg-[#D4AF37]/20 text-[#F0D27A] font-bold">1 өнім</span>
+            </div>
+
+            <div id="cartItemsList" class="space-y-2 max-h-[150px] overflow-y-auto mb-3 pr-1 text-xs"></div>
+
+            <div class="p-3 rounded-2xl bg-black/40 border border-white/10 space-y-1.5 mb-3.5 text-xs">
+              <div class="flex justify-between text-[#9E9DA4]">
+                <span>Жалпы сома:</span>
+                <span id="cartTotalPrice" class="font-extrabold text-[#F5F3EE]">6 400 ₸</span>
+              </div>
+              <div class="flex justify-between text-[#F0D27A]">
+                <span>✨ 10% Кешбэк бонус:</span>
+                <span id="cartCashback" class="font-extrabold">+640 ₸</span>
+              </div>
+            </div>
+
+            <div class="text-[10px] uppercase tracking-wider text-[#9E9DA4] mb-2 font-bold">Жылдам цифрлық төлем:</div>
+            <div class="grid grid-cols-3 gap-2">
+              <button onclick="checkoutCart('Apple Pay')" class="py-2.5 rounded-xl bg-white text-[#0B0B0D] font-extrabold text-xs hover:brightness-95 transition"> Pay</button>
+              <button onclick="checkoutCart('Kaspi QR / Pay')" class="py-2.5 rounded-xl bg-[#F14635]/20 border border-[#F14635]/45 text-[#FCA5A5] font-extrabold text-xs hover:bg-[#F14635]/30 transition">Kaspi</button>
+              <button onclick="checkoutCart('Visa / ASPAN Wallet')" class="py-2.5 rounded-xl bg-[#D4AF37]/20 border border-[#D4AF37]/45 text-[#F0D27A] font-extrabold text-xs hover:bg-[#D4AF37]/30 transition">Visa</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 08: ASPAN ИИ-Кеңесші & Telegram Бот -->
+    <section class="slide" data-index="7">
+      <div class="slide-scroll w-full max-w-5xl mx-auto px-2">
+        <div class="text-center mb-5 sm:mb-7">
+          <span class="stagger-item stagger-1 text-xs uppercase tracking-[0.25em] text-[#D4AF37] font-bold">08 • Цифрлық экожүйе</span>
+          <h2 class="stagger-item stagger-2 text-2xl sm:text-4xl md:text-5xl font-extrabold mt-1.5">ASPAN ИИ-Кеңесші & Telegram Бот</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <!-- Interactive AI Advisor (7 cols) -->
+          <div class="lg:col-span-7 stagger-item stagger-3 glass-card rounded-3xl p-5 sm:p-6 border-[#D4AF37]/40 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-10 h-10 rounded-xl bg-[#D4AF37]/20 text-[#F0D27A] flex items-center justify-center text-lg">✨</div>
+                  <div>
+                    <h3 class="font-extrabold text-base sm:text-lg">ASPAN ИИ-Кеңесші</h3>
+                    <div class="text-[11px] text-[#4ADE80] font-semibold">● Онлайн • 24/7 Стиль көмекшісі</div>
+                  </div>
+                </div>
+                <span class="text-[10px] px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-[#9E9DA4]">Тікелей демо</span>
+              </div>
+
+              <div id="aiTypingBox" class="p-4 rounded-2xl bg-black/45 border border-white/10 text-xs sm:text-sm text-[#F5F3EE]/90 leading-relaxed min-h-[112px] mb-4">
+                Сәлем! Мен <strong>ASPAN ИИ-Кеңесшісімін</strong>. Төмендегі сұрақтардың бірін таңдаңыз — сізге шаш үлгісін, бағалар мен уақытты, косметиканы немесе 20% жеңілдік шартын бірден түсіндіріп беремін.
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="triggerAiPrompt('hairstyle')" class="px-3 py-2.5 rounded-xl bg-[#D4AF37]/15 border border-[#D4AF37]/35 text-[#F0D27A] text-xs font-bold text-left hover:bg-[#D4AF37] hover:text-[#0B0B0D] transition">
+                ✂️ Шаш үлгісін таңдау
+              </button>
+              <button onclick="triggerAiPrompt('prices')" class="px-3 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs font-bold text-left hover:border-[#D4AF37] transition">
+                ⏱️ Бағалар мен уақыт
+              </button>
+              <button onclick="triggerAiPrompt('cosmetics')" class="px-3 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs font-bold text-left hover:border-[#D4AF37] transition">
+                🧴 Косметика кеңесі
+              </button>
+              <button onclick="triggerAiPrompt('discount')" class="px-3 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs font-bold text-left hover:border-[#D4AF37] transition">
+                🎁 20% жеңілдік шарты
+              </button>
+            </div>
+          </div>
+
+          <!-- Telegram Bot Card (5 cols) -->
+          <div class="lg:col-span-5 stagger-item stagger-4 glass-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between border-[#38BDF8]/25">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <div class="w-11 h-11 rounded-2xl bg-[#229ED9]/20 text-[#38BDF8] flex items-center justify-center text-xl">✈️</div>
+                <span class="text-xs font-mono px-3 py-1 rounded-full bg-[#229ED9]/15 text-[#38BDF8] font-bold">@aspan_barbershop_bot</span>
+              </div>
+              <h3 class="text-xl font-extrabold mb-2">Telegram Бот</h3>
+              <p class="text-xs sm:text-sm text-[#9E9DA4] leading-relaxed mb-4">
+                Қоңырау шалмай-ақ Telegram ішінде 30 секундта кез келген 5 қаладағы филиалға жазылыңыз.
+              </p>
+              <ul class="space-y-2 text-xs text-[#F5F3EE]/85 mb-5">
+                <li class="flex items-center gap-2"><span class="text-[#F0D27A]">✓</span> Бос уақытты лезде көру және брондау</li>
+                <li class="flex items-center gap-2"><span class="text-[#F0D27A]">✓</span> Жазылу туралы автоматты еске салу</li>
+                <li class="flex items-center gap-2"><span class="text-[#F0D27A]">✓</span> 10% кешбэк балансын тексеру</li>
+              </ul>
+            </div>
+
+            <a href="https://t.me/aspan_barbershop_bot" target="_blank" rel="noopener noreferrer" class="w-full py-3 rounded-2xl bg-[#229ED9]/20 border border-[#229ED9]/45 text-[#38BDF8] font-extrabold text-xs sm:text-sm text-center hover:bg-[#229ED9] hover:text-white transition">
+              @aspan_barbershop_bot ашу →
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 09: Жеке кабинет, 10% Кешбэк және Төлемдер -->
+    <section class="slide" data-index="8">
+      <div class="slide-scroll w-full max-w-5xl mx-auto px-2">
+        <div class="text-center mb-5 sm:mb-7">
+          <span class="stagger-item stagger-1 text-xs uppercase tracking-[0.25em] text-[#D4AF37] font-bold">09 • Лоялдылық және ASPAN Wallet</span>
+          <h2 class="stagger-item stagger-2 text-2xl sm:text-4xl md:text-5xl font-extrabold mt-1.5">Жеке кабинет, 10% Кешбэк және Төлемдер</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <!-- Interactive 10% Cashback Calculator (6 cols) -->
+          <div class="lg:col-span-6 stagger-item stagger-3 glass-card rounded-3xl p-5 sm:p-6 border-[#D4AF37]/40">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-extrabold text-base sm:text-lg">10% Кешбэк калькуляторы</h3>
+              <span class="text-xs px-2.5 py-1 rounded-full bg-[#D4AF37]/15 text-[#F0D27A] font-bold">ASPAN Wallet</span>
+            </div>
+            <p class="text-xs text-[#9E9DA4] mb-4">Қызмет немесе сатып алу сомасын таңдап, жиналатын бонусты есептеңіз:</p>
+
+            <div class="flex items-center justify-between text-xs font-bold mb-2">
+              <span class="text-[#9E9DA4]">Чек сомасы:</span>
+              <span id="calcSpendDisplay" class="text-lg font-extrabold text-[#F5F3EE]">15 000 ₸</span>
+            </div>
+            <input id="cashbackRange" type="range" min="3000" max="50000" step="1000" value="15000" oninput="updateCashbackCalc(this.value)" class="w-full mb-3" />
+
+            <div class="flex gap-2 mb-4">
+              <button onclick="setCashbackPreset(8000)" class="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs font-bold hover:border-[#D4AF37]">8 000 ₸</button>
+              <button onclick="setCashbackPreset(15000)" class="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs font-bold hover:border-[#D4AF37]">15 000 ₸</button>
+              <button onclick="setCashbackPreset(30000)" class="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs font-bold hover:border-[#D4AF37]">30 000 ₸</button>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-gradient-to-r from-[#D4AF37]/20 to-transparent border border-[#D4AF37]/35 flex items-center justify-between">
+              <div>
+                <div class="text-[11px] text-[#F0D27A] font-bold">Сіздің 10% кешбэк бонусыңыз:</div>
+                <div class="text-[11px] text-[#9E9DA4]">Келесі келуде қызметке жұмсауға болады</div>
+              </div>
+              <div id="calcBonusDisplay" class="text-2xl sm:text-3xl font-black gold-gradient-text">+1 500 ₸</div>
+            </div>
+          </div>
+
+          <!-- Right Column: Wallet, Personal Account, Admin & Promocode (6 cols) -->
+          <div class="lg:col-span-6 space-y-3.5">
+            <!-- Payment Ecosystem -->
+            <div class="stagger-item stagger-4 glass-card rounded-3xl p-5">
+              <div class="text-xs uppercase tracking-wider text-[#D4AF37] font-bold mb-2">ASPAN Wallet & Төлем жүйелері</div>
+              <div class="flex flex-wrap gap-2 mb-2.5">
+                <span class="px-3.5 py-1.5 rounded-xl bg-white text-[#0B0B0D] font-extrabold text-xs"> Apple Pay</span>
+                <span class="px-3.5 py-1.5 rounded-xl bg-[#F14635]/20 border border-[#F14635]/40 text-[#FCA5A5] font-bold text-xs">Kaspi QR / Red</span>
+                <span class="px-3.5 py-1.5 rounded-xl bg-white/10 border border-white/15 text-[#F5F3EE] font-bold text-xs">Visa / Mastercard</span>
+              </div>
+              <p class="text-xs text-[#9E9DA4]">Бір рет түрту арқылы онлайн төлем және автоматты электронды чек.</p>
+            </div>
+
+            <!-- Personal Account & Admin Mode -->
+            <div class="stagger-item stagger-5 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div class="glass-card rounded-2xl p-4">
+                <div class="font-extrabold text-sm text-[#F5F3EE] mb-1">👤 Жеке кабинет</div>
+                <p class="text-xs text-[#9E9DA4]">Прическалар тарихы, таңдаулы шеберлер және 10% бонус балансы.</p>
+              </div>
+              <div class="glass-card rounded-2xl p-4">
+                <div class="font-extrabold text-sm text-[#F5F3EE] mb-1">🛡️ Админ режимі</div>
+                <p class="text-xs text-[#9E9DA4]">5 филиалдың жүктемесін, кестесін және қызметтерді басқару панелі.</p>
+              </div>
+            </div>
+
+            <!-- One-Click Promocode ASPAN-WAX -->
+            <div class="stagger-item stagger-6 glass-card rounded-2xl p-4 border-[#D4AF37]/40 flex items-center justify-between gap-3">
+              <div>
+                <div class="text-xs font-extrabold text-[#F0D27A]">Сыйлық балауыз промокоды</div>
+                <div class="text-[11px] text-[#9E9DA4]">Көшіріп, жазылу кезінде қолданыңыз</div>
+              </div>
+              <button onclick="copyPromo('ASPAN-WAX')" class="px-4 py-2 rounded-xl bg-[#D4AF37]/15 border border-dashed border-[#D4AF37] text-[#F0D27A] font-mono font-extrabold text-xs hover:bg-[#D4AF37] hover:text-[#0B0B0D] transition">
+                ASPAN-WAX • Көшіру
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: Клиенттер пікірі • 5,0 ★ және Промокод (NEW) -->
+    <section class="slide" data-index="9">
+      <div class="slide-scroll w-full max-w-5xl mx-auto px-2">
+        <div class="text-center mb-5">
+          <span class="stagger-item stagger-1 text-xs uppercase tracking-[0.25em] text-[#D4AF37] font-bold">10 • Клиенттер пікірі • 5,0 ★</span>
+          <h2 class="stagger-item stagger-2 text-2xl sm:text-4xl font-extrabold mt-1">Қонақтар әсері және ASPAN-WAX сыйлығы</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <!-- Verified Reviews (7 cols) -->
+          <div class="lg:col-span-7 stagger-item stagger-3 space-y-3">
+            <div class="glass-card rounded-2xl p-4">
+              <div class="flex items-center justify-between mb-1.5">
+                <div class="font-bold text-sm">Ерлан С. • <span class="text-[#9E9DA4] font-normal text-xs">Алматы (Абай, 40)</span></div>
+                <span class="text-xs font-bold text-[#F0D27A]">★★★★★ 5,0 • 2GIS</span>
+              </div>
+              <p class="text-xs text-[#F5F3EE]/85 leading-relaxed">
+                «Аға барбер Арманға жазылдым. Бет пішініме сай керемет fade жасап берді, алғашқы келуге 20% жеңілдік жасалды. Іші өте таза, 160 м² кең зал!»
+              </p>
+            </div>
+
+            <div class="glass-card rounded-2xl p-4">
+              <div class="flex items-center justify-between mb-1.5">
+                <div class="font-bold text-sm">Темірлан Қ. • <span class="text-[#9E9DA4] font-normal text-xs">Астана</span></div>
+                <span class="text-xs font-bold text-[#F0D27A]">★★★★★ 5,0 • Яндекс</span>
+              </div>
+              <p class="text-xs text-[#F5F3EE]/85 leading-relaxed">
+                «Корольдік қырыну (ыстық орамал) қызметін көрдім — деңгейі өте жоғары. ИИ-Кеңесші арқылы өзіме сай шаш балауызын да таңдап алдым.»
+              </p>
+            </div>
+
+            <div class="glass-card rounded-2xl p-4">
+              <div class="flex items-center justify-between mb-1.5">
+                <div class="font-bold text-sm">Дәурен М. • <span class="text-[#9E9DA4] font-normal text-xs">Шымкент</span></div>
+                <span class="text-xs font-bold text-[#F0D27A]">★★★★★ 5,0 • 2GIS</span>
+              </div>
+              <p class="text-xs text-[#F5F3EE]/85 leading-relaxed">
+                «Ұлыммен бірге "Әке мен бала" қызметіне келдік. 10% кешбэк бірден жеке кабинетке түсті. Нағыз ерлер атмосферасы!»
+              </p>
+            </div>
+          </div>
+
+          <!-- Interactive Leave Review -> Unlock ASPAN-WAX (5 cols) -->
+          <div class="lg:col-span-5 stagger-item stagger-4 glass-card rounded-3xl p-5 border-[#D4AF37]/40 flex flex-col justify-between">
+            <div>
+              <div class="inline-block px-3 py-1 rounded-full bg-[#D4AF37]/15 text-[#F0D27A] text-[11px] font-bold mb-2">
+                🎁 Пікір қалдыр — сыйлық ал
+              </div>
+              <h3 class="text-lg font-extrabold mb-1.5">Пікір қалдыру және ASPAN-WAX алу</h3>
+              <p class="text-xs text-[#9E9DA4] mb-3.5">Қысқаша пікіріңізді жазып, тегін балауызға арналған промокодты ашыңыз.</p>
+
+              <form id="reviewUnlockForm" onsubmit="unlockReviewPromo(event)" class="space-y-2.5">
+                <input type="text" id="revAuthor" required placeholder="Атыңыз (мысалы: Нұрсұлтан)" class="luxury-input w-full px-3.5 py-2.5 rounded-xl text-xs" />
+                <select id="revCity" class="luxury-input w-full px-3.5 py-2.5 rounded-xl text-xs">
+                  <option value="Алматы">Алматы</option>
+                  <option value="Астана">Астана</option>
+                  <option value="Шымкент">Шымкент</option>
+                  <option value="Қарағанды">Қарағанды</option>
+                  <option value="Ақтау">Ақтау</option>
+                </select>
+                <textarea id="revText" rows="2" required placeholder="Әсеріңізбен бөлісіңіз..." class="luxury-input w-full px-3.5 py-2 rounded-xl text-xs resize-none"></textarea>
+                <button type="submit" class="gold-btn w-full py-3 rounded-xl text-xs">
+                  Пікір жіберу және промокод ашу ★
+                </button>
+              </form>
+            </div>
+
+            <!-- Unlocked Celebratory Box -->
+            <div id="unlockedPromoBox" class="hidden mt-3 p-4 rounded-2xl bg-gradient-to-br from-[#D4AF37]/25 to-black/60 border border-[#D4AF37] text-center morph-in">
+              <div class="text-xs font-bold text-[#F0D27A] mb-1">🎉 Рақмет! Сыйлық промокодыңыз ашылды:</div>
+              <div class="font-mono text-xl font-black tracking-widest text-white my-1">ASPAN-WAX</div>
+              <button onclick="copyPromo('ASPAN-WAX')" class="mt-1 px-4 py-1.5 rounded-lg bg-[#D4AF37] text-[#0B0B0D] font-extrabold text-xs">
+                Промокодты көшіру
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 11: Мақалалар, Стиль гиді және FAQ (NEW) -->
+    <section class="slide" data-index="10">
+      <div class="slide-scroll w-full max-w-5xl mx-auto px-2">
+        <div class="text-center mb-5">
+          <span class="stagger-item stagger-1 text-xs uppercase tracking-[0.25em] text-[#D4AF37] font-bold">11 • Стиль гиді және FAQ</span>
+          <h2 class="stagger-item stagger-2 text-2xl sm:text-4xl font-extrabold mt-1">Пайдалы мақалалар және Жиі қойылатын сұрақтар</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <!-- Left Column: Style Articles (6 cols) -->
+          <div class="lg:col-span-6 stagger-item stagger-3 space-y-2.5">
+            <div class="text-xs uppercase tracking-wider text-[#D4AF37] font-bold mb-1">📰 Стиль гиді және Жаңалықтар</div>
+
+            <div onclick="openArticle(0)" class="glass-card rounded-2xl p-4 cursor-pointer group">
+              <div class="flex items-center justify-between text-[11px] text-[#F0D27A] font-bold mb-1">
+                <span>Стиль гиді • 3 мин оқу</span>
+                <span class="group-hover:translate-x-1 transition-transform">Оқу →</span>
+              </div>
+              <h4 class="font-extrabold text-sm sm:text-base group-hover:text-[#F0D27A] transition-colors">
+                Бет пішініне қарай шаш үлгісін қалай таңдау керек?
+              </h4>
+              <p class="text-xs text-[#9E9DA4] mt-1">Сопақ, төртбұрыш және дөңгелек бет пішініне сай келетін үздік қию түрлері.</p>
+            </div>
+
+            <div onclick="openArticle(1)" class="glass-card rounded-2xl p-4 cursor-pointer group">
+              <div class="flex items-center justify-between text-[11px] text-[#F0D27A] font-bold mb-1">
+                <span>VIP Күтім • 4 мин оқу</span>
+                <span class="group-hover:translate-x-1 transition-transform">Оқу →</span>
+              </div>
+              <h4 class="font-extrabold text-sm sm:text-base group-hover:text-[#F0D27A] transition-colors">
+                Корольдік қырынудың 5 басты артықшылығы
+              </h4>
+              <p class="text-xs text-[#9E9DA4] mt-1">Ыстық орамал мен премиум майлар бет терісін қалай жаңартады?</p>
+            </div>
+
+            <div onclick="openArticle(2)" class="glass-card rounded-2xl p-4 cursor-pointer group">
+              <div class="flex items-center justify-between text-[11px] text-[#F0D27A] font-bold mb-1">
+                <span>Күнделікті күтім • 3 мин оқу</span>
+                <span class="group-hover:translate-x-1 transition-transform">Оқу →</span>
+              </div>
+              <h4 class="font-extrabold text-sm sm:text-base group-hover:text-[#F0D27A] transition-colors">
+                Сақал күтіміне арналған негізгі 4 ереже
+              </h4>
+              <p class="text-xs text-[#9E9DA4] mt-1">Сақал майы, тарақ және балауызды үй жағдайында дұрыс қолдану тәсілі.</p>
+            </div>
+          </div>
+
+          <!-- Right Column: Interactive FAQ Accordion (6 cols) -->
+          <div class="lg:col-span-6 stagger-item stagger-4 space-y-2.5">
+            <div class="text-xs uppercase tracking-wider text-[#D4AF37] font-bold mb-1">❓ Жиі қойылатын сұрақтар (FAQ)</div>
+
+            <div class="faq-item open glass-card rounded-2xl p-4 cursor-pointer" onclick="toggleFaq(this)">
+              <div class="flex items-center justify-between gap-2 font-bold text-xs sm:text-sm">
+                <span>Алғашқы келуге 20% жеңілдікті қалай алуға болады?</span>
+                <span class="faq-chevron text-[#F0D27A] transition-transform duration-300">▼</span>
+              </div>
+              <div class="faq-body text-xs text-[#9E9DA4] leading-relaxed pt-2">
+                ASPAN Barber Shop-қа алғаш рет онлайн (сайт, презентация немесе @aspan_barbershop_bot арқылы) жазылған кезде таңдалған қызметке 20% жеңілдік автоматты түрде беріледі.
+              </div>
+            </div>
+
+            <div class="faq-item glass-card rounded-2xl p-4 cursor-pointer" onclick="toggleFaq(this)">
+              <div class="flex items-center justify-between gap-2 font-bold text-xs sm:text-sm">
+                <span>10% кешбэк пен ASPAN-WAX промокоды қалай жұмыс істейді?</span>
+                <span class="faq-chevron text-[#F0D27A] transition-transform duration-300">▼</span>
+              </div>
+              <div class="faq-body text-xs text-[#9E9DA4] leading-relaxed pt-2">
+                Жеке кабинетте тіркелген әр клиентке қызмет пен косметикадан 10% бонус қайтарылады. Ал 2GIS/Яндекс немесе сайтта пікір қалдырғанда ASPAN-WAX промокоды арқылы балауыз эпиляциясы сыйлыққа беріледі.
+              </div>
+            </div>
+
+            <div class="faq-item glass-card rounded-2xl p-4 cursor-pointer" onclick="toggleFaq(this)">
+              <div class="flex items-center justify-between gap-2 font-bold text-xs sm:text-sm">
+                <span>5 қаладағы филиалдардың жұмыс уақыты мен автотұрағы бар ма?</span>
+                <span class="faq-chevron text-[#F0D27A] transition-transform duration-300">▼</span>
+              </div>
+              <div class="faq-body text-xs text-[#9E9DA4] leading-relaxed pt-2">
+                Алматы (Абай, 40), Астана, Шымкент, Қарағанды және Ақтау қалаларындағы барлық 5 филиал (әрқайсысы 160 м², 8 кресло) күн сайын демалыссыз 10:00–21:00 аралығында жұмыс істейді. Қонақтарға арнайы автотұрақ қарастырылған.
+              </div>
+            </div>
+
+            <div class="faq-item glass-card rounded-2xl p-4 cursor-pointer" onclick="toggleFaq(this)">
+              <div class="flex items-center justify-between gap-2 font-bold text-xs sm:text-sm">
+                <span>Қандай қызмет түрлері мен шебер санаттары бар?</span>
+                <span class="faq-chevron text-[#F0D27A] transition-transform duration-300">▼</span>
+              </div>
+              <div class="faq-body text-xs text-[#9E9DA4] leading-relaxed pt-2">
+                Ерлер, балалар, әке мен бала қиюынан бастап Корольдік қырыну (ыстық орамал) мен Кешенді SPA күтімге дейін 10 қызмет бар. Тағылымдамашы, Барбер немесе Аға барбер деңгейін таңдай аласыз.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 12: Онлайн жазылу және Байланыс -->
+    <section class="slide" data-index="11">
+      <div class="slide-scroll w-full max-w-5xl mx-auto px-2">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+          <!-- Left Contacts (5 cols) -->
+          <div class="lg:col-span-5 space-y-3">
+            <span class="stagger-item stagger-1 text-xs uppercase tracking-[0.25em] text-[#D4AF37] font-bold">12 • Онлайн жазылу</span>
+            <h2 class="stagger-item stagger-2 text-2xl sm:text-4xl font-extrabold leading-tight">
+              ASPAN Barber Shop-та кездескенше
+            </h2>
+            <p class="stagger-item stagger-3 text-xs sm:text-sm text-[#9E9DA4]">
+              Қаланы, қызметті, шеберді және ыңғайлы уақытты таңдап, жазылуды растаңыз.
+            </p>
+
+            <div class="stagger-item stagger-4 space-y-2">
+              <div class="glass-card p-3 rounded-2xl flex items-center gap-3">
+                <span class="w-8 h-8 rounded-xl bg-[#D4AF37]/15 text-[#F0D27A] flex items-center justify-center shrink-0">📍</span>
+                <div>
+                  <div class="text-[10px] text-[#9E9DA4]">Бас филиал (5 қала желісі)</div>
+                  <div class="text-xs font-bold">Алматы қ., Абай даңғылы, 40</div>
+                </div>
+              </div>
+              <div class="glass-card p-3 rounded-2xl flex items-center gap-3">
+                <span class="w-8 h-8 rounded-xl bg-[#D4AF37]/15 text-[#F0D27A] flex items-center justify-center shrink-0">📞</span>
+                <div>
+                  <div class="text-[10px] text-[#9E9DA4]">Күн сайын 10:00 – 21:00</div>
+                  <a href="tel:+77028236736" class="text-xs font-bold hover:text-[#F0D27A]">+7 702 823 6736</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Direct Social & Messengers -->
+            <div class="stagger-item stagger-5 grid grid-cols-3 gap-2">
+              <a href="https://wa.me/77028236736" target="_blank" rel="noopener noreferrer" class="py-2.5 px-3 rounded-xl bg-[#25D366]/15 border border-[#25D366]/35 text-[#4ADE80] font-bold text-xs text-center hover:bg-[#25D366]/25 transition">
+                WhatsApp
+              </a>
+              <a href="https://t.me/aspan_barbershop_bot" target="_blank" rel="noopener noreferrer" class="py-2.5 px-3 rounded-xl bg-[#229ED9]/15 border border-[#229ED9]/35 text-[#38BDF8] font-bold text-xs text-center hover:bg-[#229ED9]/25 transition">
+                Telegram Бот
+              </a>
+              <a href="https://amangeldialgi61-boop.github.io/Aspan-Barbershop.kz/" target="_blank" rel="noopener noreferrer" class="py-2.5 px-3 rounded-xl glass-card text-[#F0D27A] font-bold text-xs text-center border-[#D4AF37]/30 truncate">
+                Aspan-Barbershop.kz
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Interactive Booking Form (7 cols) -->
+          <div class="lg:col-span-7 stagger-item stagger-3">
+            <div class="glass-card rounded-3xl p-4 sm:p-6 border-[#D4AF37]/40">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="text-base sm:text-lg font-extrabold">Онлайн жазылу формасы</h3>
+                <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-[#D4AF37]/20 text-[#F0D27A] font-bold">-20% алғашқы келу</span>
+              </div>
+
+              <form id="bookingForm" onsubmit="submitFinalBooking(event)" class="space-y-2.5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <div>
+                    <label class="block text-[10px] text-[#9E9DA4] mb-1">Қала (5 филиал • 160 м²)</label>
+                    <select id="bookCity" onchange="syncMastersByCity()" class="luxury-input w-full px-3 py-2 rounded-xl text-xs">
+                      <option value="Алматы (Абай даңғылы, 40)">Алматы (Абай даңғылы, 40)</option>
+                      <option value="Астана (Мәңгілік Ел, 52)">Астана (Мәңгілік Ел, 52)</option>
+                      <option value="Шымкент (Тәуке хан, 33)">Шымкент (Тәуке хан, 33)</option>
+                      <option value="Қарағанды (Бұқар жырау, 49)">Қарағанды (Бұқар жырау, 49)</option>
+                      <option value="Ақтау (14-шағын аудан, 24)">Ақтау (14-шағын аудан, 24)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-[10px] text-[#9E9DA4] mb-1">Шебер (20 барбер)</label>
+                    <select id="bookMaster" class="luxury-input w-full px-3 py-2 rounded-xl text-xs"></select>
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-[10px] text-[#9E9DA4] mb-1">Қызмет (10 қызмет + 20% жеңілдік)</label>
+                  <select id="bookService" class="luxury-input w-full px-3 py-2 rounded-xl text-xs"></select>
+                </div>
+
+                <!-- Time Slots -->
+                <div>
+                  <label class="block text-[10px] text-[#9E9DA4] mb-1">Ыңғайлы уақыт (10:00 – 21:00)</label>
+                  <div id="timeSlotsRow" class="flex flex-wrap gap-1.5"></div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <input type="text" id="bookName" required placeholder="Есіміңіз (мысалы: Арман)" class="luxury-input w-full px-3 py-2 rounded-xl text-xs" />
+                  <input type="tel" id="bookPhone" required placeholder="+7 (7__) ___ __ __" class="luxury-input w-full px-3 py-2 rounded-xl text-xs" />
+                </div>
+
+                <button type="submit" class="gold-btn w-full py-3 rounded-2xl text-xs sm:text-sm">
+                  Жазылуды растау ✓
+                </button>
+              </form>
+
+              <!-- Booking Confirmation Card -->
+              <div id="bookingSuccessCard" class="hidden mt-2 p-4 rounded-2xl bg-gradient-to-br from-[#D4AF37]/20 to-black/60 border border-[#D4AF37] morph-in">
+                <div class="font-extrabold text-[#F0D27A] text-sm mb-1">✓ Сіз сәтті жазылдыңыз!</div>
+                <p id="bookingSuccessText" class="text-xs text-[#F5F3EE]/90 leading-relaxed mb-2.5"></p>
+                <button onclick="resetFinalBooking()" class="text-xs font-bold text-[#F0D27A] underline">
+                  Тағы бір жазылу жасау
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom Navigation Bar -->
+  <footer class="fixed bottom-0 left-0 right-0 z-40 px-3 sm:px-7 py-3 flex items-center justify-between bg-gradient-to-t from-[#0B0B0D]/95 to-transparent">
+    <button id="prevBtn" onclick="prevSlide()" class="px-3.5 sm:px-4 py-2 rounded-2xl glass-card text-xs font-bold flex items-center gap-1.5 disabled:opacity-30 disabled:pointer-events-none">
+      <svg class="w-4 h-4 text-[#D4AF37]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
+      <span class="hidden sm:inline">Алдыңғы</span>
+    </button>
+
+    <!-- 12 Interactive Progress Pills -->
+    <div id="dotsContainer" class="flex items-center gap-1 sm:gap-1.5" aria-label="12 слайд навигациясы"></div>
+
+    <button id="nextBtn" onclick="nextSlide()" class="px-3.5 sm:px-4 py-2 rounded-2xl glass-card text-xs font-bold flex items-center gap-1.5">
+      <span class="hidden sm:inline">Келесі</span>
+      <svg class="w-4 h-4 text-[#D4AF37]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+    </button>
+  </footer>
+
+  <script>
+    // 12 Slide Titles
+    const slideTitles = [
+      '01 • Басты бет',
+      '02 • 5 Қала желісі',
+      '03 • Кеңістік және Сандар',
+      '04 • Шеберлер деңгейлері',
+      '05 • Біздің шеберлер',
+      '06 • Қызметтер мәзірі (10)',
+      '07 • Косметика және Себет',
+      '08 • ASPAN ИИ-Кеңесші',
+      '09 • Жеке кабинет & Кешбэк',
+      '10 • Клиенттер пікірі • 5,0',
+      '11 • Стиль гиді және FAQ',
+      '12 • Онлайн жазылу және Байланыс'
+    ];
+
+    // Morphing Background States for 12 Slides
+    const morphStates = [
+      { orb1: 'translate(0px, 0px) scale(1)', orb2: 'translate(0px, 0px) scale(1)', frame: 'translate(-50%, -50%) rotate(45deg) scale(1)', radius: '36px', ring: 'translate(-50%, -50%) rotate(0deg) scale(1)' },
+      { orb1: 'translate(-120px, 40px) scale(1.12)', orb2: 'translate(140px, -60px) scale(1.08)', frame: 'translate(-50%, -50%) rotate(15deg) scale(1.15)', radius: '50%', ring: 'translate(-50%, -50%) rotate(30deg) scale(0.92)' },
+      { orb1: 'translate(90px, -50px) scale(0.95)', orb2: 'translate(-90px, 70px) scale(1.15)', frame: 'translate(-50%, -50%) rotate(90deg) scale(1.05)', radius: '28px', ring: 'translate(-50%, -50%) rotate(60deg) scale(1.08)' },
+      { orb1: 'translate(-80px, -70px) scale(1.08)', orb2: 'translate(110px, 40px) scale(0.95)', frame: 'translate(-50%, -50%) rotate(30deg) scale(1.2)', radius: '48px', ring: 'translate(-50%, -50%) rotate(90deg) scale(0.95)' },
+      { orb1: 'translate(130px, 50px) scale(1.15)', orb2: 'translate(-120px, -40px) scale(1.05)', frame: 'translate(-50%, -50%) rotate(60deg) scale(0.95)', radius: '50%', ring: 'translate(-50%, -50%) rotate(120deg) scale(1.1)' },
+      { orb1: 'translate(-100px, 60px) scale(1.02)', orb2: 'translate(90px, -80px) scale(1.12)', frame: 'translate(-50%, -50%) rotate(0deg) scale(1.18)', radius: '24px', ring: 'translate(-50%, -50%) rotate(150deg) scale(1)' },
+      { orb1: 'translate(80px, 80px) scale(1.1)', orb2: 'translate(-110px, -60px) scale(0.98)', frame: 'translate(-50%, -50%) rotate(45deg) scale(1.12)', radius: '42px', ring: 'translate(-50%, -50%) rotate(180deg) scale(0.94)' },
+      { orb1: 'translate(-130px, -30px) scale(1.16)', orb2: 'translate(120px, 60px) scale(1.06)', frame: 'translate(-50%, -50%) rotate(75deg) scale(1.02)', radius: '50%', ring: 'translate(-50%, -50%) rotate(210deg) scale(1.06)' },
+      { orb1: 'translate(110px, -70px) scale(1.04)', orb2: 'translate(-80px, 80px) scale(1.14)', frame: 'translate(-50%, -50%) rotate(20deg) scale(1.16)', radius: '32px', ring: 'translate(-50%, -50%) rotate(240deg) scale(0.96)' },
+      { orb1: 'translate(-70px, 70px) scale(1.1)', orb2: 'translate(130px, -50px) scale(1.02)', frame: 'translate(-50%, -50%) rotate(55deg) scale(1.08)', radius: '50%', ring: 'translate(-50%, -50%) rotate(270deg) scale(1.04)' },
+      { orb1: 'translate(95px, 35px) scale(0.98)', orb2: 'translate(-105px, -75px) scale(1.12)', frame: 'translate(-50%, -50%) rotate(10deg) scale(1.22)', radius: '36px', ring: 'translate(-50%, -50%) rotate(300deg) scale(0.92)' },
+      { orb1: 'translate(0px, -40px) scale(1.14)', orb2: 'translate(0px, 50px) scale(1.08)', frame: 'translate(-50%, -50%) rotate(45deg) scale(1.1)', radius: '44px', ring: 'translate(-50%, -50%) rotate(330deg) scale(1.05)' }
+    ];
+
+    // 5 Cities Data (All 5 cities strictly 160 м² & 8 кресло, Aktau included)
+    const citiesData = [
+      {
+        name: 'Алматы',
+        tag: 'Флагман • Бас филиал',
+        heading: 'Алматы — ASPAN Flagship',
+        addr: 'Алматы қ., Абай даңғылы, 40',
+        area: '160 м²',
+        chairs: '8 кресло',
+        bookVal: 'Алматы (Абай даңғылы, 40)',
+        note: '160 м² кең VIP күту аймағы, 8 кәсіби кресло, арнайы тегін автотұрақ және толық SPA күтім бөлмесі бар флагмандық кеңістік.'
+      },
+      {
+        name: 'Астана',
+        tag: 'Елорда филиалы',
+        heading: 'Астана — ASPAN Capital',
+        addr: 'Астана қ., Мәңгілік Ел даңғылы, 52',
+        area: '160 м²',
+        chairs: '8 кресло',
+        bookVal: 'Астана (Мәңгілік Ел, 52)',
+        note: 'Елордадағы 160 м² премиум барбершоп: 8 кресло, іскерлік стиль, корольдік қырыну және жылдам онлайн жазылу.'
+      },
+      {
+        name: 'Шымкент',
+        tag: 'Оңтүстік филиалы',
+        heading: 'Шымкент — ASPAN South',
+        addr: 'Шымкент қ., Тәуке хан даңғылы, 33',
+        area: '160 м²',
+        chairs: '8 кресло',
+        bookVal: 'Шымкент (Тәуке хан, 33)',
+        note: 'Шымкент қаласындағы 160 м² ерлер кеңістігі: 8 кресло, отбасылық формат және 10% кешбэк жүйесі.'
+      },
+      {
+        name: 'Қарағанды',
+        tag: 'Орталық филиалы',
+        heading: 'Қарағанды — ASPAN Center',
+        addr: 'Қарағанды қ., Бұқар жырау даңғылы, 49',
+        area: '160 м²',
+        chairs: '8 кресло',
+        bookVal: 'Қарағанды (Бұқар жырау, 49)',
+        note: '160 м² аумақ пен 8 кәсіби кресло: классикалық және заманауи барберлік дәстүрлер, кешенді SPA бағдарламалары.'
+      },
+      {
+        name: 'Ақтау',
+        tag: 'Каспий жағалауы филиалы',
+        heading: 'Ақтау — ASPAN Caspian',
+        addr: 'Ақтау қ., 14-шағын аудан, 24',
+        area: '160 м²',
+        chairs: '8 кресло',
+        bookVal: 'Ақтау (14-шағын аудан, 24)',
+        note: 'Каспий жағалауындағы 160 м² ASPAN стандарты: 8 кресло, 5,0 рейтинг, алғашқы келуге 20% жеңілдік және цифрлық кабинет.'
+      }
+    ];
+
+    // All 20 Barbers Showcase Data (4 per city across 5 cities)
+    const barbersData = [
+      // Алматы (4)
+      { name: 'Асхат Төлеуов', role: 'Аға барбер', exp: '7 жыл тәжірибе', spec: 'Fade & Классика', city: 'Алматы', rating: '5,0' },
+      { name: 'Данияр Сәрсенов', role: 'Барбер', exp: '5 жыл тәжірибе', spec: 'Skin Fade, сәндеу', city: 'Алматы', rating: '4,9' },
+      { name: 'Ерлан Болатұлы', role: 'Барбер', exp: '4 жыл тәжірибе', spec: 'Классика, сақал күтімі', city: 'Алматы', rating: '4,9' },
+      { name: 'Нұрсұлтан Әлімов', role: 'Тағылымдамашы', exp: '1,5 жыл тәжірибе', spec: 'Балалардың шаш қиюы, таза қию', city: 'Алматы', rating: '4,8' },
+      // Астана (4)
+      { name: 'Темірлан Қайратов', role: 'Аға барбер', exp: '8 жыл тәжірибе', spec: 'Executive Cut, сақал', city: 'Астана', rating: '5,0' },
+      { name: 'Мақсат Нүрпейісов', role: 'Барбер', exp: '4 жыл тәжірибе', spec: 'Mid Fade, Quiff', city: 'Астана', rating: '4,9' },
+      { name: 'Әлішер Жұмабеков', role: 'Барбер', exp: '3,5 жыл тәжірибе', spec: 'Buzz & Fade', city: 'Астана', rating: '4,9' },
+      { name: 'Санжар Оспанов', role: 'Тағылымдамашы', exp: '1 жыл тәжірибе', spec: 'Классика, балалардың шаш қиюы', city: 'Астана', rating: '4,8' },
+      // Шымкент (4)
+      { name: 'Бағдат Тұрсынбаев', role: 'Аға барбер', exp: '6,5 жыл тәжірибе', spec: 'Қалың сақал, Sharp Fade', city: 'Шымкент', rating: '5,0' },
+      { name: 'Бекзат Мұхтаров', role: 'Барбер', exp: '4 жыл тәжірибе', spec: 'French Crop, Контур', city: 'Шымкент', rating: '4,9' },
+      { name: 'Дәурен Кенжебаев', role: 'Барбер', exp: '3 жыл тәжірибе', spec: 'Taper Fade, укладка', city: 'Шымкент', rating: '4,8' },
+      { name: 'Жандос Сәдуақасов', role: 'Тағылымдамашы', exp: '1,5 жыл тәжірибе', spec: 'Балалардың шаш қиюы', city: 'Шымкент', rating: '4,8' },
+      // Ақтау (4)
+      { name: 'Айбек Досанов', role: 'Аға барбер', exp: '6 жыл тәжірибе', spec: 'Zero Fade, Сақал күтімі', city: 'Ақтау', rating: '5,0' },
+      { name: 'Расул Құрманов', role: 'Барбер', exp: '4 жыл тәжірибе', spec: 'Modern Cut, күтім', city: 'Ақтау', rating: '4,9' },
+      { name: 'Тимур Есенов', role: 'Барбер', exp: '3 жыл тәжірибе', spec: 'Классика, текстура', city: 'Ақтау', rating: '4,9' },
+      { name: 'Мирас Әбдіров', role: 'Тағылымдамашы', exp: '1 жыл тәжірибе', spec: 'Балалардың шаш қиюы, таза қию', city: 'Ақтау', rating: '4,8' },
+      // Қарағанды (4)
+      { name: 'Нұрбол Қасымов', role: 'Аға барбер', exp: '7,5 жыл тәжірибе', spec: 'Классика & VIP күтім', city: 'Қарағанды', rating: '5,0' },
+      { name: 'Әділет Төлегенов', role: 'Барбер', exp: '4,5 жыл тәжірибе', spec: 'Crop, сәндеу', city: 'Қарағанды', rating: '4,9' },
+      { name: 'Еркебұлан Сейітов', role: 'Барбер', exp: '3,5 жыл тәжірибе', spec: 'Классика', city: 'Қарағанды', rating: '4,9' },
+      { name: 'Серік Омаров', role: 'Тағылымдамашы', exp: '1,5 жыл тәжірибе', spec: 'Балалардың шаш қиюы', city: 'Қарағанды', rating: '4,8' }
+    ];
+
+    // All 10 Services Data (Slide 6 & 12)
+    const servicesData = [
+      { title: 'Ерлердің шаш қиюы', time: '60 мин', tier: 'Стандарт', cat: 'hair' },
+      { title: 'Сақалды сәндеу', time: '45 мин', tier: 'Стандарт', cat: 'hair' },
+      { title: 'Ерлердің шаш қиюы + сақалды сәндеу', time: '90 мин', tier: 'Кешенді Хит', cat: 'hair' },
+      { title: 'Корольдік қырыну (ыстық орамал)', time: '50 мин', tier: 'VIP Премиум', cat: 'spa' },
+      { title: 'Шаш пен сақалдың кешенді SPA күтімі', time: '100 мин', tier: 'VIP Премиум', cat: 'spa' },
+      { title: 'Бетті қыру', time: '45 мин', tier: 'Классика', cat: 'hair' },
+      { title: 'Балалардың шаш қиюы', time: '45 мин', tier: 'Отбасылық', cat: 'family' },
+      { title: 'Әке мен баланың шаш қиюы', time: '60 мин', tier: 'Отбасылық Хит', cat: 'family' },
+      { title: 'Ақ шашты камуфляждау', time: '30 мин', tier: 'Экспресс күтім', cat: 'spa' },
+      { title: 'Балауызбен эпиляция: 1 аймақ', time: '15 мин', tier: 'Қосымша күтім', cat: 'spa' }
+    ];
+
+    // Grooming Store Products (Slide 7 — Exact 4 products & updated prices)
+    const productsData = [
+      { id: 'balm', name: 'Сақалды күтуге арналған бальзам', price: 6400, tag: 'Қоректендіру & Пішін', desc: 'Сақалды жұмсартып, күні бойы ұқыпты пішінін сақтайды.' },
+      { id: 'soap', name: 'Денеге арналған жұмсақ сабын', price: 5200, tag: 'Табиғи құрам', desc: 'Теріні құрғатпай тазартатын ерлерге арналған премиум сабын.' },
+      { id: 'shampoo', name: 'Шашқа арналған сусабын', price: 5800, tag: 'Күнделікті күтім', desc: 'Бас терісін сергітіп, шаш түбін нығайтатын кәсіби сусабын.' },
+      { id: 'oil', name: 'Сақал мен мұртқа арналған май', price: 6900, tag: '100% Органика', desc: 'Табиғи майлар кешені сақал мен мұртқа жылтырлық пен жұмсақтық береді.' }
+    ];
+
+    // Style Guide Articles (Slide 11)
+    const articlesData = [
+      {
+        tag: 'Стиль гиді • Бет пішіні',
+        title: 'Бет пішініне қарай шаш үлгісін қалай таңдау керек?',
+        body: 'Сопақ бет пішініне кез келген классикалық және заманауи қию (Side Part, Quiff, Fade) үйлеседі. Төртбұрышты жақ сүйегі айқын ерлерге қысқа бүйірлі және жоғарғы бөлігі текстуралы Crop немесе Buzz Cut жарасады. Дөңгелек бет пішінін визуалды ұзарту үшін төбесі көлемді Pompadour таңдаған дұрыс. ASPAN шеберлері қию алдында тегін диагностика жасайды.'
+      },
+      {
+        tag: 'VIP Рәсім • Корольдік қырыну',
+        title: 'Корольдік қырынудың 5 басты артықшылығы',
+        body: '1) Эфир майлары сіңдірілген ыстық орамал тері саңылауларын ашып, түктерді барынша жұмсартады. 2) Кәсіби қауіпсіз ұстара теріні тітіркендірмей мінсіз тегістік береді. 3) Бет бұлшықеттеріне жеңіл релакс массаж жасалады. 4) Салқын компресс теріні сергітіп, тонусын арттырады. 5) Премиум бальзам 24 сағат бойы ылғалдандырады.'
+      },
+      {
+        tag: 'Күнделікті күтім • Сақал гиді',
+        title: 'Сақал күтіміне арналған негізгі 4 ереже',
+        body: '1) Сақалды қарапайым сабынмен емес, арнайы жұмсақ сусабынмен аптасына 2–3 рет жуыңыз. 2) Жуғаннан кейін 3–4 тамшы ASPAN сақал майын жағып, теріге сіңіріңіз. 3) Ағаш немесе антистатикалық тарақпен өсу бағытымен тараңыз. 4) Пішінін сақтау үшін әр 3–4 апта сайын ASPAN барберіне сәндеуге келіңіз.'
+      }
+    ];
+
+    // Core State
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const totalSlides = slides.length;
+    let currentSlide = 0;
+    let isTransitioning = false;
+    let selectedCityIdx = 0;
+    let selectedTimeSlot = '15:00';
+    let cart = { balm: 1 };
+
+    // Initialize Everything
+    function initApp() {
+      buildNavigationUI();
+      renderCities();
+      renderBarbers('Барлығы');
+      renderServices('all');
+      renderProducts();
+      renderCart();
+      populateBookingSelects();
+      updateSlideHUD();
+    }
+
+    // Build Dots & 12-Page Drawer
+    function buildNavigationUI() {
+      const dotsContainer = document.getElementById('dotsContainer');
+      const drawerGrid = document.getElementById('drawerGrid');
+      dotsContainer.innerHTML = '';
+      drawerGrid.innerHTML = '';
+
+      for (let i = 0; i < totalSlides; i++) {
+        const dot = document.createElement('button');
+        dot.className = `h-2 rounded-full transition-all duration-300 ${i === 0 ? 'w-6 sm:w-8 bg-[#D4AF37]' : 'w-1.5 sm:w-2 bg-white/25 hover:bg-white/50'}`;
+        dot.setAttribute('aria-label', slideTitles[i]);
+        dot.onclick = () => goToSlide(i);
+        dotsContainer.appendChild(dot);
+
+        const card = document.createElement('button');
+        card.className = 'p-3 rounded-2xl bg-white/[0.04] hover:bg-[#D4AF37]/20 border border-white/10 hover:border-[#D4AF37] text-left transition flex items-center justify-between gap-2';
+        card.innerHTML = `
+          <span class="text-xs font-bold text-[#F5F3EE]">${slideTitles[i]}</span>
+          <span class="text-[#F0D27A] text-xs">→</span>
+        `;
+        card.onclick = () => {
+          toggleDrawer();
+          goToSlide(i);
+        };
+        drawerGrid.appendChild(card);
+      }
+    }
+
+    function toggleDrawer() {
+      const drawer = document.getElementById('slidesDrawer');
+      drawer.classList.toggle('hidden');
+    }
+
+    // Slide Transitions
+    function goToSlide(index) {
+      if (index < 0 || index >= totalSlides || index === currentSlide || isTransitioning) return;
+      isTransitioning = true;
+      const prevIdx = currentSlide;
+      currentSlide = index;
+
+      slides.forEach((s, idx) => {
+        s.classList.remove('active', 'prev');
+        if (idx === currentSlide) s.classList.add('active');
+        else if (idx === prevIdx && currentSlide > prevIdx) s.classList.add('prev');
+      });
+
+      updateSlideHUD();
+      if (currentSlide === 2) runCountUp();
+
+      setTimeout(() => { isTransitioning = false; }, 580);
+    }
+
+    function nextSlide() {
+      if (currentSlide < totalSlides - 1) goToSlide(currentSlide + 1);
+    }
+
+    function prevSlide() {
+      if (currentSlide > 0) goToSlide(currentSlide - 1);
+    }
+
+    function updateSlideHUD() {
+      document.getElementById('currentSlideNum').textContent = String(currentSlide + 1).padStart(2, '0');
+      document.getElementById('headerSlideTitle').textContent = slideTitles[currentSlide];
+      document.getElementById('prevBtn').disabled = currentSlide === 0;
+
+      const dots = document.getElementById('dotsContainer').children;
+      Array.from(dots).forEach((dot, idx) => {
+        dot.className = idx === currentSlide
+          ? 'h-2 w-6 sm:w-8 rounded-full bg-[#D4AF37] transition-all duration-300'
+          : 'h-2 w-1.5 sm:w-2 rounded-full bg-white/25 hover:bg-white/50 transition-all duration-300';
+      });
+
+      const m = morphStates[currentSlide];
+      const orb1 = document.getElementById('orbPrimary');
+      const orb2 = document.getElementById('orbSecondary');
+      const frame = document.getElementById('morphFrame');
+      const ring = document.getElementById('morphRing');
+
+      if (orb1 && orb2 && m) {
+        orb1.style.transform = m.orb1;
+        orb2.style.transform = m.orb2;
+      }
+      if (frame && m) {
+        frame.style.transform = m.frame;
+        frame.style.borderRadius = m.radius;
+      }
+      if (ring && m) {
+        ring.style.transform = m.ring;
+      }
+    }
+
+    // Slide 02: 5 Cities Logic
+    function renderCities() {
+      const row = document.getElementById('citySelectorRow');
+      row.innerHTML = citiesData.map((c, idx) => `
+        <button onclick="selectCity(${idx})" class="pill-btn ${idx === selectedCityIdx ? 'active-pill' : 'glass-card text-[#F5F3EE] font-bold'} px-4 py-2 rounded-2xl border border-white/15 text-xs sm:text-sm">
+          ${c.name}${idx === 0 ? ' ★' : ''}
+        </button>
+      `).join('');
+    }
+
+    function selectCity(idx) {
+      selectedCityIdx = idx;
+      renderCities();
+      const c = citiesData[idx];
+      const card = document.getElementById('cityDetailCard');
+      card.classList.remove('morph-in');
+      void card.offsetWidth;
+      card.classList.add('morph-in');
+
+      document.getElementById('cityTag').textContent = c.tag;
+      document.getElementById('cityHeading').textContent = c.heading;
+      document.getElementById('cityAddr').textContent = c.addr;
+      document.getElementById('cityArea').textContent = c.area;
+      document.getElementById('cityChairs').textContent = c.chairs;
+      document.getElementById('cityNote').textContent = c.note;
+    }
+
+    function bookCurrentCity() {
+      const sel = document.getElementById('bookCity');
+      if (sel) {
+        sel.value = citiesData[selectedCityIdx].bookVal;
+        syncMastersByCity();
+      }
+      goToSlide(11);
+    }
+
+    // Slide 03: Count-Up Animation
+    function runCountUp() {
+      document.querySelectorAll('.count-up').forEach(el => {
+        const target = parseFloat(el.dataset.target);
+        const dec = parseInt(el.dataset.decimals, 10);
+        const start = performance.now();
+        const dur = 1100;
+
+        function tick(now) {
+          const p = Math.min((now - start) / dur, 1);
+          const eased = 1 - Math.pow(1 - p, 3);
+          const val = (target * eased).toFixed(dec);
+          el.textContent = dec > 0 ? val.replace('.', ',') : val;
+          if (p < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      });
+    }
+
+    // Slide 04: Master Level Switcher
+    const masterLevelDetails = [
+      {
+        title: 'Таңдалған санат: Тағылымдамашы',
+        desc: 'Аға барберлердің жіті бақылауымен базалық қию және күтім қызметтері — қолжетімді бағамен сенімді нәтиже.'
+      },
+      {
+        title: 'Таңдалған санат: Барбер',
+        desc: 'Күнделікті мінсіз образға арналған заманауи және классикалық қию, сақал сәндеу шебері.'
+      },
+      {
+        title: 'Таңдалған санат: Аға барбер',
+        desc: 'Күрделі стильдер, корольдік қырыну (ыстық орамал), SPA күтім және бет пішініне сай жеке образ подбор.'
+      }
+    ];
+
+    function selectMasterLevel(idx) {
+      [0, 1, 2].forEach(i => {
+        const card = document.getElementById(`levelCard${i}`);
+        if (card) card.classList.toggle('selected', i === idx);
+      });
+      const detail = masterLevelDetails[idx];
+      if (detail) {
+        document.getElementById('levelFocusTitle').textContent = detail.title;
+        document.getElementById('levelFocusDesc').textContent = detail.desc;
+      }
+    }
+
+    // Slide 05: All 20 Barbers Showcase
+    function renderBarbers(cityFilter) {
+      const filterCities = [
+        { key: 'Барлығы', label: 'Барлығы (20)' },
+        { key: 'Алматы', label: 'Алматы (4)' },
+        { key: 'Астана', label: 'Астана (4)' },
+        { key: 'Шымкент', label: 'Шымкент (4)' },
+        { key: 'Ақтау', label: 'Ақтау (4)' },
+        { key: 'Қарағанды', label: 'Қарағанды (4)' }
+      ];
+      document.getElementById('barberCityFilters').innerHTML = filterCities.map(item => `
+        <button onclick="renderBarbers('${item.key}')" class="pill-btn ${item.key === cityFilter ? 'active-pill' : 'glass-card font-bold'} px-3 py-1.5 rounded-xl border border-white/15 text-[11px]">
+          ${item.label}
+        </button>
+      `).join('');
+
+      const list = cityFilter === 'Барлығы' ? barbersData : barbersData.filter(b => b.city === cityFilter);
+      document.getElementById('barbersGrid').innerHTML = list.map(b => {
+        const selectVal = `${b.name} (${b.role})`;
+        const initials = b.name.split(' ').map(p => p[0]).join('');
+        return `
+          <div class="glass-card rounded-2xl p-3.5 flex flex-col justify-between morph-in">
+            <div>
+              <div class="flex items-center justify-between gap-1.5 mb-2">
+                <div class="flex items-center gap-2 min-w-0">
+                  <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#F0D27A] to-[#9A721C] text-[#0B0B0D] font-black flex items-center justify-center text-xs shrink-0">
+                    ${initials}
+                  </div>
+                  <div class="min-w-0">
+                    <div class="font-extrabold text-xs sm:text-sm text-[#F5F3EE] truncate">${b.name}</div>
+                    <div class="text-[10px] text-[#F0D27A] font-bold truncate">${b.role} • ${b.city}</div>
+                  </div>
+                </div>
+                <span class="text-[11px] font-extrabold text-[#F0D27A] shrink-0">★ ${b.rating}</span>
+              </div>
+              <div class="text-[11px] text-[#9E9DA4] mb-0.5">Тәжірибе: <span class="text-[#F5F3EE] font-semibold">${b.exp}</span></div>
+              <div class="text-[11px] text-[#9E9DA4] mb-2.5 truncate">Бағыт: <span class="text-[#F5F3EE] font-semibold">${b.spec}</span></div>
+            </div>
+            <button onclick="bookBarber('${selectVal.replace(/'/g, "\\'")}', '${b.city}')" class="w-full py-1.5 rounded-xl bg-[#D4AF37]/15 border border-[#D4AF37]/40 text-[#F0D27A] font-bold text-[11px] hover:bg-[#D4AF37] hover:text-[#0B0B0D] transition">
+              Жазылу →
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function bookBarber(masterVal, cityName) {
+      const mSel = document.getElementById('bookMaster');
+      const cSel = document.getElementById('bookCity');
+      const matchedCity = citiesData.find(c => c.name === cityName);
+      if (cSel && matchedCity) {
+        cSel.value = matchedCity.bookVal;
+        syncMastersByCity();
+      }
+      if (mSel) mSel.value = masterVal;
+      goToSlide(11);
+    }
+
+    // Slide 06: 10 Services Filter
+    function renderServices(cat) {
+      document.querySelectorAll('#serviceFilterTabs button').forEach(btn => {
+        const active = btn.dataset.cat === cat;
+        btn.classList.toggle('active-pill', active);
+        btn.classList.toggle('glass-card', !active);
+      });
+
+      const list = cat === 'all' ? servicesData : servicesData.filter(s => s.cat === cat);
+      document.getElementById('servicesGrid').innerHTML = list.map(s => {
+        const fullName = `${s.title} (${s.time})`;
+        return `
+          <div class="glass-card rounded-2xl px-4 py-2.5 flex items-center justify-between gap-2.5 morph-in">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="font-bold text-xs sm:text-sm text-[#F5F3EE]">${s.title}</span>
+                <span class="text-[10px] px-2 py-0.5 rounded-full bg-[#D4AF37]/15 text-[#F0D27A] font-bold">${s.tier}</span>
+              </div>
+              <div class="text-[11px] text-[#9E9DA4]">Ұзақтығы: ${s.time} • -20% алғашқы келуге</div>
+            </div>
+            <button onclick="selectServiceForBooking('${fullName.replace(/'/g, "\\'")}')" class="shrink-0 px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-[11px] font-bold text-[#F0D27A] hover:bg-[#D4AF37] hover:text-[#0B0B0D] transition">
+              Таңдау
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function filterServices(cat) {
+      renderServices(cat);
+    }
+
+    function selectServiceForBooking(fullName) {
+      const sel = document.getElementById('bookService');
+      if (sel) sel.value = fullName;
+      goToSlide(11);
+    }
+
+    // Slide 07: Grooming Store & Live Cart
+    function renderProducts() {
+      document.getElementById('productsGrid').innerHTML = productsData.map(p => `
+        <div class="glass-card rounded-2xl p-4 flex flex-col justify-between">
+          <div>
+            <span class="inline-block text-[10px] px-2.5 py-0.5 rounded-full bg-[#D4AF37]/15 text-[#F0D27A] font-bold mb-2">${p.tag}</span>
+            <h4 class="font-extrabold text-sm text-[#F5F3EE] mb-1">${p.name}</h4>
+            <p class="text-[11px] text-[#9E9DA4] mb-3">${p.desc}</p>
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-white/10">
+            <span class="font-extrabold text-sm text-[#F0D27A]">${p.price.toLocaleString('ru-RU')} ₸</span>
+            <button onclick="addToCart('${p.id}')" class="px-3 py-1.5 rounded-xl bg-[#D4AF37]/20 border border-[#D4AF37]/45 text-[#F0D27A] font-bold text-xs hover:bg-[#D4AF37] hover:text-[#0B0B0D] transition">
+              + Себетке қосу
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function addToCart(id) {
+      cart[id] = (cart[id] || 0) + 1;
+      renderCart();
+      showToast('Өнім себетке қосылды (+10% кешбэк) ✓');
+    }
+
+    function changeCartQty(id, delta) {
+      if (!cart[id]) return;
+      cart[id] += delta;
+      if (cart[id] <= 0) delete cart[id];
+      renderCart();
+    }
+
+    function renderCart() {
+      const listEl = document.getElementById('cartItemsList');
+      const entries = Object.entries(cart);
+      let total = 0;
+      let count = 0;
+
+      if (entries.length === 0) {
+        listEl.innerHTML = '<div class="text-[#9E9DA4] py-4 text-center">Себет бос. Сол жақтан өнім таңдаңыз.</div>';
+      } else {
+        listEl.innerHTML = entries.map(([id, qty]) => {
+          const prod = productsData.find(p => p.id === id);
+          if (!prod) return '';
+          total += prod.price * qty;
+          count += qty;
+          return `
+            <div class="flex items-center justify-between gap-2 p-2 rounded-xl bg-white/[0.03]">
+              <div class="truncate">
+                <div class="font-bold text-[#F5F3EE] truncate">${prod.name}</div>
+                <div class="text-[10px] text-[#9E9DA4]">${prod.price.toLocaleString('ru-RU')} ₸ × ${qty}</div>
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                <button onclick="changeCartQty('${id}', -1)" class="w-6 h-6 rounded-lg bg-white/10 font-bold">−</button>
+                <span class="w-5 text-center font-bold">${qty}</span>
+                <button onclick="changeCartQty('${id}', 1)" class="w-6 h-6 rounded-lg bg-white/10 font-bold">+</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const cashback = Math.round(total * 0.1);
+      document.getElementById('cartCountBadge').textContent = `${count} өнім`;
+      document.getElementById('cartTotalPrice').textContent = `${total.toLocaleString('ru-RU')} ₸`;
+      document.getElementById('cartCashback').textContent = `+${cashback.toLocaleString('ru-RU')} ₸`;
+    }
+
+    function checkoutCart(method) {
+      const totalText = document.getElementById('cartTotalPrice').textContent;
+      if (totalText === '0 ₸') {
+        showToast('Алдымен себетке өнім қосыңыз');
+        return;
+      }
+      showToast(`${method} арқылы ${totalText} төлем сәтті расталды! 10% кешбэк есептелді.`);
+    }
+
+    // Slide 08: Interactive AI Advisor Typing Demo
+    const aiScripts = {
+      hairstyle: '✂️ Шаш үлгісін таңдау: Сопақ немесе төртбұрышты бет пішініне Текстуралы Кроп (Crop) немесе Классикалық Фейд (Fade) өте жақсы үйлеседі. 5 қаладағы 20 шеберіміз 60 минутта бет пішініңізге сай дәл образ жасап береді.',
+      prices: '⏱️ Бағалар мен уақыт: Ерлер шаш қиюы — 60 мин, Сақал сәндеу — 45 мин, Шаш + Сақал — 90 мин, Корольдік қырыну (ыстық орамал) — 50 мин, Кешенді SPA күтім — 100 мин. Тағылымдамашы, Барбер және Аға барбер санаттарына қарай баға қолжетімді.',
+      cosmetics: '🧴 Косметика кеңесі: Күнделікті күтімге «Сақалды күтуге арналған бальзам», «Денеге арналған жұмсақ сабын», «Шашқа арналған сусабын» және «Сақал мен мұртқа арналған май» ұсынылады. Себет арқылы алып, 10% кешбэк жинаңыз!',
+      discount: '🎁 20% жеңілдік шарты: ASPAN Barber Shop-қа алғаш рет онлайн жазылған барлық қонақтарға кез келген қызметке 20% жеңілдік беріледі! Сонымен қатар пікір қалдырсаңыз ASPAN-WAX промокоды сыйға беріледі.'
+    };
+
+    let aiTypeTimer = null;
+    function triggerAiPrompt(key) {
+      const box = document.getElementById('aiTypingBox');
+      const fullText = aiScripts[key] || '';
+      clearInterval(aiTypeTimer);
+      box.textContent = '';
+      let i = 0;
+      aiTypeTimer = setInterval(() => {
+        box.textContent += fullText[i] || '';
+        i++;
+        if (i >= fullText.length) clearInterval(aiTypeTimer);
+      }, 14);
+    }
+
+    // Slide 09: 10% Cashback Calculator
+    function updateCashbackCalc(val) {
+      const amount = parseInt(val, 10);
+      const bonus = Math.round(amount * 0.1);
+      document.getElementById('calcSpendDisplay').textContent = `${amount.toLocaleString('ru-RU')} ₸`;
+      document.getElementById('calcBonusDisplay').textContent = `+${bonus.toLocaleString('ru-RU')} ₸`;
+    }
+
+    function setCashbackPreset(amount) {
+      const slider = document.getElementById('cashbackRange');
+      if (slider) slider.value = amount;
+      updateCashbackCalc(amount);
+    }
+
+    // Slide 10: Unlock ASPAN-WAX via Review
+    function unlockReviewPromo(e) {
+      e.preventDefault();
+      document.getElementById('reviewUnlockForm').classList.add('hidden');
+      document.getElementById('unlockedPromoBox').classList.remove('hidden');
+      showToast('🎉 ASPAN-WAX промокоды сәтті ашылды!');
+    }
+
+    // Slide 11: Articles Modal & FAQ Accordion
+    function openArticle(idx) {
+      const art = articlesData[idx];
+      if (!art) return;
+      document.getElementById('modalArticleTag').textContent = art.tag;
+      document.getElementById('modalArticleTitle').textContent = art.title;
+      document.getElementById('modalArticleBody').textContent = art.body;
+      document.getElementById('articleModal').classList.remove('hidden');
+    }
+
+    function closeArticleModal() {
+      document.getElementById('articleModal').classList.add('hidden');
+    }
+
+    function toggleFaq(el) {
+      el.classList.toggle('open');
+    }
+
+    // Slide 12: Populate Services, Masters (synced with city) & Time Slots
+    function syncMastersByCity() {
+      const cityVal = document.getElementById('bookCity').value;
+      const cityName = cityVal.split(' ')[0];
+      const masterSelect = document.getElementById('bookMaster');
+      const cityMasters = barbersData.filter(b => b.city === cityName);
+      const listToRender = cityMasters.length > 0 ? cityMasters : barbersData;
+
+      masterSelect.innerHTML = listToRender.map(b => {
+        const val = `${b.name} (${b.role})`;
+        return `<option value="${val}">${val}</option>`;
+      }).join('');
+    }
+
+    function populateBookingSelects() {
+      syncMastersByCity();
+      const serviceSelect = document.getElementById('bookService');
+      serviceSelect.innerHTML = servicesData.map(s => {
+        const label = `${s.title} (${s.time})`;
+        return `<option value="${label}">${label}</option>`;
+      }).join('');
+
+      const slots = ['10:00', '11:30', '13:00', '15:00', '17:30', '19:00', '20:00'];
+      const row = document.getElementById('timeSlotsRow');
+      row.innerHTML = slots.map(t => `
+        <button type="button" onclick="selectTimeSlot('${t}')" class="pill-btn ${t === selectedTimeSlot ? 'active-pill' : 'glass-card font-bold'} px-3 py-1.5 rounded-xl border border-white/15 text-xs">
+          ${t}
+        </button>
+      `).join('');
+    }
+
+    function selectTimeSlot(t) {
+      selectedTimeSlot = t;
+      populateBookingSelects();
+    }
+
+    function submitFinalBooking(e) {
+      e.preventDefault();
+      const city = document.getElementById('bookCity').value;
+      const master = document.getElementById('bookMaster').value;
+      const service = document.getElementById('bookService').value;
+      const name = document.getElementById('bookName').value.trim();
+      const phone = document.getElementById('bookPhone').value.trim();
+
+      document.getElementById('bookingSuccessText').textContent =
+        `${name} (${phone}), сіз ${city} филиалына «${service}» қызметіне (${master}), сағат ${selectedTimeSlot} уақытына сәтті жазылдыңыз! Алғашқы келуге 20% жеңілдік бекітілді.`;
+      document.getElementById('bookingForm').classList.add('hidden');
+      document.getElementById('bookingSuccessCard').classList.remove('hidden');
+      showToast('✓ Онлайн жазылу расталды!');
+    }
+
+    function resetFinalBooking() {
+      document.getElementById('bookingForm').reset();
+      document.getElementById('bookingSuccessCard').classList.add('hidden');
+      document.getElementById('bookingForm').classList.remove('hidden');
+    }
+
+    // Clipboard & Toast Helpers
+    function copyPromo(code) {
+      const inp = document.createElement('input');
+      inp.value = code;
+      document.body.appendChild(inp);
+      inp.select();
+      document.execCommand('copy');
+      document.body.removeChild(inp);
+      showToast(`Промокод көшірілді: ${code} ✓`);
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = document.getElementById('globalToast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.add('hidden'), 2800);
+    }
+
+    // Fullscreen Toggle
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+      else document.exitFullscreen().catch(() => {});
+    }
+
+    // Keyboard, Mouse Wheel & Touch Swipe Navigation
+    window.addEventListener('keydown', (e) => {
+      if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+      if (e.key === 'Escape') {
+        document.getElementById('slidesDrawer').classList.add('hidden');
+        closeArticleModal();
+      }
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') {
+        e.preventDefault();
+        nextSlide();
+      } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        prevSlide();
+      }
+    });
+
+    let wheelLock = false;
+    window.addEventListener('wheel', (e) => {
+      if (wheelLock || Math.abs(e.deltaY) < 28) return;
+      if (!document.getElementById('slidesDrawer').classList.contains('hidden')) return;
+      if (!document.getElementById('articleModal').classList.contains('hidden')) return;
+
+      const scrollable = e.target.closest('.slide-scroll');
+      if (scrollable && scrollable.scrollHeight > scrollable.clientHeight + 4) {
+        const atTop = scrollable.scrollTop <= 0;
+        const atBottom = scrollable.scrollTop + scrollable.clientHeight >= scrollable.scrollHeight - 2;
+        if ((e.deltaY < 0 && !atTop) || (e.deltaY > 0 && !atBottom)) return;
+      }
+
+      wheelLock = true;
+      if (e.deltaY > 0) nextSlide();
+      else prevSlide();
+      setTimeout(() => { wheelLock = false; }, 750);
+    }, { passive: true });
+
+    let touchX = 0, touchY = 0;
+    window.addEventListener('touchstart', (e) => {
+      touchX = e.changedTouches[0].screenX;
+      touchY = e.changedTouches[0].screenY;
+    }, { passive: true });
+
+    window.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].screenX - touchX;
+      const dy = e.changedTouches[0].screenY - touchY;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) {
+        if (dx < 0) nextSlide();
+        else prevSlide();
+      }
+    }, { passive: true });
+
+    window.onload = initApp;
+  </script>
+</body>
+</html>
