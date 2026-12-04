@@ -687,6 +687,31 @@
       gap: 6px;
     }
 
+    .cart-qty-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .cart-mini-btn {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: rgba(212, 168, 67, 0.12);
+      color: var(--gold-light);
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+      display: inline-grid;
+      place-items: center;
+    }
+
+    .cart-mini-btn:hover {
+      background: var(--gold);
+      color: #12100c;
+    }
+
     /* Slide 8 AI & TG */
     .digital-grid {
       display: grid;
@@ -900,6 +925,90 @@
       }
       .barbers-scroll-grid, .services-grid, .products-mini-grid { max-height: none; }
     }
+
+    .ai-ask-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      margin-bottom: 10px;
+    }
+    .ai-ask-input {
+      flex: 1;
+      background: rgba(12, 11, 9, 0.85);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      outline: none;
+    }
+    .ai-ask-input:focus {
+      border-color: var(--gold);
+    }
+    .clickable-stat-card {
+      cursor: pointer;
+      position: relative;
+    }
+    .clickable-stat-card:hover {
+      border-color: var(--gold);
+      background: rgba(212, 168, 67, 0.1);
+    }
+    .workspace-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 55;
+      background: rgba(8, 7, 6, 0.9);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .workspace-modal.active {
+      display: flex;
+    }
+    .workspace-box {
+      width: 100%;
+      max-width: 780px;
+      max-height: 85vh;
+      overflow-y: auto;
+      background: var(--surface-solid);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 22px;
+    }
+    .booking-row-card {
+      background: rgba(12, 11, 9, 0.75);
+      border: 1px solid rgba(212, 168, 67, 0.2);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .status-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .status-confirmed {
+      background: rgba(34, 197, 94, 0.15);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.4);
+    }
+    .status-done {
+      background: rgba(212, 168, 67, 0.16);
+      color: var(--gold-light);
+      border: 1px solid var(--border);
+    }
+    .status-cancelled {
+      background: rgba(239, 68, 68, 0.15);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+    }
   </style>
 </head>
 <body>
@@ -945,7 +1054,7 @@
 
       <div class="hero-badges-row">
         <div class="info-chip gold-highlight" id="s1PromoChip">🎁 Алғашқы келуге 20% жеңілдік</div>
-        <div class="info-chip">★ 5,0 <span style="color:var(--text-muted);font-weight:500;" id="s1RatingLbl">2GIS &amp; Яндекс рейтингі</span></div>
+        <div class="info-chip">★ 5,0 <span style="color:var(--text-muted);font-weight:500;" id="s1RatingLbl">2GIS & Яндекс рейтингі</span></div>
         <div class="info-chip"><span class="status-dot" id="liveStatusDot"></span> <span id="liveStatusText">Ашық: 10:00 – 21:00</span></div>
         <div class="info-chip" id="s1AddressChip">Алматы, Абай даңғылы, 40</div>
       </div>
@@ -968,7 +1077,7 @@
         <div class="glass-card">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
             <span class="brand-pill" id="s2BranchBadge">Флагман</span>
-            <span style="color:var(--gold-light);font-size:12px;font-weight:700;">★ 5,0 рейтинг (2GIS &amp; Яндекс)</span>
+            <span style="color:var(--gold-light);font-size:12px;font-weight:700;" id="s2RatingText">★ 5,0 рейтинг (2GIS & Яндекс)</span>
           </div>
           <h3 style="font-family:'Playfair Display',serif;font-size:24px;margin-bottom:8px;" id="s2BranchName">Алматы — Бас филиал</h3>
           <p style="font-size:13.5px;color:var(--text-muted);line-height:1.55;" id="s2BranchDesc">
@@ -1004,27 +1113,27 @@
 
       <div class="metrics-row">
         <div class="metric-card">
-          <div class="metric-val">5,0</div>
-          <div class="metric-label">2GIS &amp; Яндекс</div>
+          <div class="metric-val" data-count-target="5.0" data-count-decimals="1" data-count-comma="1">5,0</div>
+          <div class="metric-label">2GIS & Яндекс</div>
           <div class="metric-sub" id="s3M1Sub">Жоғары рейтинг</div>
         </div>
         <div class="metric-card">
-          <div class="metric-val">800 м²</div>
+          <div class="metric-val" data-count-target="800" data-count-suffix=" м²">800 м²</div>
           <div class="metric-label" id="s3M2Lbl">Стиль аумағы</div>
           <div class="metric-sub" id="s3M2Sub">5 × 160 м² филиал</div>
         </div>
         <div class="metric-card">
-          <div class="metric-val">40</div>
+          <div class="metric-val" data-count-target="40">40</div>
           <div class="metric-label" id="s3M3Lbl">Кәсіби кресло</div>
           <div class="metric-sub" id="s3M3Sub">Әр филиалда 8 кресло</div>
         </div>
         <div class="metric-card">
-          <div class="metric-val">5</div>
+          <div class="metric-val" data-count-target="5">5</div>
           <div class="metric-label" id="s3M4Lbl">Қала желісі</div>
           <div class="metric-sub" id="s3M4Sub">Қазақстан бойынша</div>
         </div>
         <div class="metric-card">
-          <div class="metric-val">10%</div>
+          <div class="metric-val" data-count-target="10" data-count-suffix="%">10%</div>
           <div class="metric-label" id="s3M5Lbl">Кешбэк бонус</div>
           <div class="metric-sub" id="s3M5Sub">Әр келу сайын</div>
         </div>
@@ -1057,7 +1166,7 @@
 
       <div class="tiers-grid">
         <div class="glass-card tier-card" id="tierCard0" onclick="selectTier(0)">
-          <div class="kicker">01 САНАТ • БАЗАЛЫҚ ФОРМАТ</div>
+          <div class="kicker" id="s4T1Kicker">01 САНАТ • БАЗАЛЫҚ ФОРМАТ</div>
           <h3 style="font-family:'Playfair Display',serif;font-size:22px;margin-bottom:8px;" id="s4T1Name">Тағылымдамашы</h3>
           <p style="font-size:13px;color:var(--text-muted);line-height:1.5;margin-bottom:12px;" id="s4T1Desc">
             Базалық күтім, классикалық шаш қию және аға шеберлердің тікелей бақылауындағы кепілдендірілген сапа.
@@ -1066,7 +1175,7 @@
         </div>
 
         <div class="glass-card tier-card selected" id="tierCard1" onclick="selectTier(1)">
-          <div class="kicker">02 САНАТ • ТАНЫМАЛ СТАНДАРТ</div>
+          <div class="kicker" id="s4T2Kicker">02 САНАТ • ТАНЫМАЛ СТАНДАРТ</div>
           <h3 style="font-family:'Playfair Display',serif;font-size:22px;margin-bottom:8px;" id="s4T2Name">Барбер</h3>
           <p style="font-size:13px;color:var(--text-muted);line-height:1.5;margin-bottom:12px;" id="s4T2Desc">
             Заманауи фейд, кроп және классикалық қию техникалары, сақалды бет пішініне сай дәл геометриямен сәндеу.
@@ -1075,7 +1184,7 @@
         </div>
 
         <div class="glass-card tier-card" id="tierCard2" onclick="selectTier(2)">
-          <div class="kicker">03 САНАТ • VIP САРАПШЫ</div>
+          <div class="kicker" id="s4T3Kicker">03 САНАТ • VIP САРАПШЫ</div>
           <h3 style="font-family:'Playfair Display',serif;font-size:22px;margin-bottom:8px;" id="s4T3Name">Аға барбер</h3>
           <p style="font-size:13px;color:var(--text-muted);line-height:1.5;margin-bottom:12px;" id="s4T3Desc">
             Күрделі стильдер, корольдік қырыну (ыстық орамал), SPA бағдарламалар және жеке образ таңдау сарапшысы.
@@ -1122,7 +1231,7 @@
     <!-- SLIDE 07: COSMETICS & CART -->
     <section class="slide" data-title-kk="07 • Премиум косметика" data-title-ru="07 • Премиум косметика">
       <div class="kicker" id="s7Kicker">07 • ПРЕМИУМ КОСМЕТИКА ЖӘНЕ СЕБЕТ</div>
-      <h2 class="slide-heading" id="s7Title">Ерлер күтімі дүкені &amp; 10% Кешбэк</h2>
+      <h2 class="slide-heading" id="s7Title">Ерлер күтімі дүкені & 10% Кешбэк</h2>
 
       <div class="shop-layout">
         <div class="products-mini-grid" id="s7ProductsGrid"></div>
@@ -1130,7 +1239,10 @@
         <div class="glass-card">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
             <h3 style="font-size:18px;" id="s7CartTitle">🛍️ Менің себетім</h3>
-            <span class="brand-pill" id="s7CartCountBadge">1 өнім</span>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <span class="brand-pill" id="s7CartCountBadge">1 өнім</span>
+              <button type="button" class="pill-btn" style="padding:3px 9px;font-size:11px;" onclick="clearMiniCart()" id="s7ClearCartBtn">Тазалау</button>
+            </div>
           </div>
           <div id="s7CartItemsList" style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px;max-height:150px;overflow-y:auto;"></div>
           <div style="border-top:1px solid var(--border);padding-top:12px;display:flex;flex-direction:column;gap:6px;font-size:13px;">
@@ -1144,7 +1256,7 @@
             </div>
           </div>
           <div style="display:flex;gap:8px;margin-top:14px;">
-            <button type="button" class="btn-gold" style="flex:1;justify-content:center;padding:10px;" onclick="showToastMsg('Apple Pay / Kaspi арқылы тапсырыс қабылданды!')"> Pay / Kaspi</button>
+            <button type="button" class="btn-gold" style="flex:1;justify-content:center;padding:10px;" onclick="checkoutMiniCart()"> Pay / Kaspi</button>
           </div>
         </div>
       </div>
@@ -1153,16 +1265,20 @@
     <!-- SLIDE 08: AI STYLIST & TELEGRAM BOT -->
     <section class="slide" data-title-kk="08 • Цифрлық экожүйе" data-title-ru="08 • Цифровая экосистема">
       <div class="kicker" id="s8Kicker">08 • ЦИФРЛЫҚ ЭКОЖҮЙЕ</div>
-      <h2 class="slide-heading" id="s8Title">ASPAN ИИ-Кеңесші &amp; Telegram Бот</h2>
+      <h2 class="slide-heading" id="s8Title">ASPAN ИИ-Кеңесші & Telegram Бот</h2>
 
       <div class="digital-grid">
         <div class="glass-card">
           <div style="display:flex;justify-content:space-between;align-items:center;">
-            <h3 style="font-size:18px;">✨ ASPAN ИИ-Кеңесші</h3>
-            <span class="brand-pill" style="color:var(--green);border-color:rgba(34,197,94,0.4);">● Онлайн • 24/7</span>
+            <h3 style="font-size:18px;" id="s8AiCardTitle">✨ ASPAN ИИ-Кеңесші</h3>
+            <span class="brand-pill" style="color:var(--green);border-color:rgba(34,197,94,0.4);" id="s8AiStatus">● Онлайн • 24/7</span>
           </div>
           <div class="ai-box-log" id="s8AiOutput">
-            Сәлем! Мен <strong>ASPAN ИИ-Кеңесшісімін</strong>. Төмендегі сұрақтардың бірін таңдаңыз — сізге шаш үлгісін, бағалар мен уақытты, косметиканы немесе 20% жеңілдік шартын бірден түсіндіріп беремін.
+            Сәлем! Мен <strong>ASPAN ИИ-Кеңесшісімін</strong>. Төмендегі сұрақтардың бірін таңдаңыз немесе өз сұрағыңызды жазыңыз — шаш үлгісі, бағалар, косметика, филиалдар немесе 20% жеңілдік туралы жауап беремін.
+          </div>
+          <div class="ai-ask-row">
+            <input type="text" id="s8AiCustomInput" class="ai-ask-input" placeholder="Сұрағыңызды жазыңыз (мысалы: Астана филиалы, сақал, фейд)..." onkeydown="if(event.key==='Enter'){event.preventDefault();submitCustomAiQuestion();}" />
+            <button type="button" class="btn-gold" style="padding:9px 16px;font-size:12px;" onclick="submitCustomAiQuestion()" id="s8AiSendBtn">Сұрау →</button>
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:8px;" id="s8AiChips"></div>
         </div>
@@ -1170,7 +1286,7 @@
         <div class="glass-card" style="display:flex;flex-direction:column;justify-content:space-between;">
           <div>
             <span class="brand-pill" style="margin-bottom:10px;display:inline-block;">✈️ @aspan_barbershop_bot</span>
-            <h3 style="font-size:20px;margin-bottom:8px;">Telegram Бот</h3>
+            <h3 style="font-size:20px;margin-bottom:8px;" id="s8TgTitle">Telegram Бот</h3>
             <p style="font-size:13px;color:var(--text-muted);line-height:1.55;margin-bottom:14px;" id="s8TgDesc">
               Қоңырау шалмай-ақ Telegram ішінде 30 секундта кез келген 5 қаладағы филиалға жазылыңыз.
             </p>
@@ -1180,7 +1296,7 @@
               <li id="s8Tg3">✓ 10% кешбэк балансын тексеру</li>
             </ul>
           </div>
-          <a href="https://t.me/aspan_barbershop_bot" target="_blank" class="btn-outline" style="justify-content:center;margin-top:16px;text-decoration:none;">@aspan_barbershop_bot ашу →</a>
+          <a href="https://t.me/aspan_barbershop_bot" target="_blank" class="btn-outline" style="justify-content:center;margin-top:16px;text-decoration:none;" id="s8TgBtn">@aspan_barbershop_bot ашу →</a>
         </div>
       </div>
     </section>
@@ -1222,7 +1338,7 @@
 
         <div style="display:flex;flex-direction:column;gap:12px;">
           <div class="glass-card">
-            <div class="kicker" style="margin-bottom:8px;">ASPAN WALLET &amp; ТӨЛЕМ ЖҮЙЕЛЕРІ</div>
+            <div class="kicker" style="margin-bottom:8px;" id="s9PayKicker">ASPAN WALLET & ТӨЛЕМ ЖҮЙЕЛЕРІ</div>
             <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
               <span class="info-chip" style="background:#fff;color:#111;"> Apple Pay</span>
               <span class="info-chip" style="border-color:#ef4444;color:#fca5a5;">Kaspi QR / Red</span>
@@ -1232,13 +1348,19 @@
           </div>
 
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
-            <div class="glass-card">
-              <h4 style="font-size:14px;margin-bottom:4px;">👤 Жеке кабинет</h4>
-              <p style="font-size:11.5px;color:var(--text-muted);" id="s9CabDesc">Шаш қию тарихы, таңдаулы шеберлер және 10% бонус балансы.</p>
+            <div class="glass-card clickable-stat-card" onclick="openWorkspaceModal('client')">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                <h4 style="font-size:14px;margin-bottom:4px;" id="s9CabTitle">👤 Жеке кабинет</h4>
+                <span class="brand-pill" id="s9CabBadge">0 жазба</span>
+              </div>
+              <p style="font-size:11.5px;color:var(--text-muted);" id="s9CabDesc">Шаш қию тарихы, жазылулар және 10% бонус балансы.</p>
             </div>
-            <div class="glass-card">
-              <h4 style="font-size:14px;margin-bottom:4px;">🛡️ Админ режимі</h4>
-              <p style="font-size:11.5px;color:var(--text-muted);" id="s9AdmDesc">5 филиалдың жүктемесін, кестесін және қызметтерді басқару панелі.</p>
+            <div class="glass-card clickable-stat-card" onclick="openWorkspaceModal('admin')">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                <h4 style="font-size:14px;margin-bottom:4px;" id="s9AdmTitle">🛡️ Админ режимі</h4>
+                <span class="brand-pill" id="s9AdmBadge">Басқару</span>
+              </div>
+              <p style="font-size:11.5px;color:var(--text-muted);" id="s9AdmDesc">5 филиалдың жазбаларын, статусын және кестесін басқару.</p>
             </div>
           </div>
 
@@ -1247,7 +1369,7 @@
               <strong style="display:block;font-size:13px;" id="s9PromoTitle">Сыйлық балауыз промокоды</strong>
               <span style="font-size:11px;color:var(--text-muted);" id="s9PromoSub">Көшіріп, жазылу кезінде қолданыңыз</span>
             </div>
-            <button type="button" class="pill-btn" style="border-color:var(--gold);color:var(--gold-light);" onclick="copyPromoCode()">ASPAN-WAX • Көшіру</button>
+            <button type="button" class="pill-btn" style="border-color:var(--gold);color:var(--gold-light);" onclick="copyPromoCode()" id="s9CopyPromoBtn">ASPAN-WAX • Көшіру</button>
           </div>
         </div>
       </div>
@@ -1259,45 +1381,17 @@
       <h2 class="slide-heading" id="s10Title">Қонақтар әсері және ASPAN-WAX сыйлығы</h2>
 
       <div class="reviews-layout">
-        <div style="display:flex;flex-direction:column;gap:10px;">
-          <div class="glass-card" style="padding:14px 16px;">
-            <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:6px;">
-              <strong>Ерлан С. • Алматы (Абай, 40)</strong>
-              <span style="color:var(--gold-light);">★★★★★ 5,0 • 2GIS</span>
-            </div>
-            <p style="font-size:12.5px;color:var(--text-muted);line-height:1.5;">
-              «Аға барбер Асхат Төлеуовке жазылдым. Бет пішініме сай керемет fade жасап берді, алғашқы келуге 20% жеңілдік жасалды. Іші өте таза, 160 м² кең зал!»
-            </p>
-          </div>
-          <div class="glass-card" style="padding:14px 16px;">
-            <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:6px;">
-              <strong>Темірлан Қ. • Астана (Мәңгілік Ел, 24)</strong>
-              <span style="color:var(--gold-light);">★★★★★ 5,0 • Яндекс</span>
-            </div>
-            <p style="font-size:12.5px;color:var(--text-muted);line-height:1.5;">
-              «Корольдік қырыну (ыстық орамал) қызметін көрдім — деңгейі өте жоғары. ИИ-Кеңесші арқылы өзіме сай шаш балауызын да таңдап алдым.»
-            </p>
-          </div>
-          <div class="glass-card" style="padding:14px 16px;">
-            <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:6px;">
-              <strong>Дәурен М. • Шымкент (Тәуке хан, 88)</strong>
-              <span style="color:var(--gold-light);">★★★★★ 5,0 • 2GIS</span>
-            </div>
-            <p style="font-size:12.5px;color:var(--text-muted);line-height:1.5;">
-              «Ұлыммен бірге "Әке мен бала" қызметіне келдік. 10% кешбэк бірден жеке кабинетке түсті. Нағыз ерлер атмосферасы!»
-            </p>
-          </div>
-        </div>
+        <div id="s10ReviewsList" style="display:flex;flex-direction:column;gap:10px;"></div>
 
         <div class="glass-card">
-          <span class="brand-pill" style="margin-bottom:10px;display:inline-block;">🎁 Пікір қалдыр — сыйлық ал</span>
+          <span class="brand-pill" style="margin-bottom:10px;display:inline-block;" id="s10Badge">🎁 Пікір қалдыр — сыйлық ал</span>
           <h3 style="font-size:18px;margin-bottom:6px;" id="s10FormTitle">Пікір қалдыру және ASPAN-WAX алу</h3>
           <p style="font-size:12px;color:var(--text-muted);margin-bottom:12px;" id="s10FormSub">Қысқаша пікіріңізді жазып, тегін балауызға арналған промокодты ашыңыз.</p>
           <input type="text" id="s10AuthorInput" class="form-field" placeholder="Аты-жөніңіз..." />
           <textarea id="s10TextInput" class="form-field" rows="3" placeholder="Әсеріңізбен бөлісіңіз..."></textarea>
-          <button type="button" class="btn-gold" style="width:100%;justify-content:center;" onclick="unlockPromoReview()">Пікір жіберу және промокод ашу ★</button>
+          <button type="button" class="btn-gold" style="width:100%;justify-content:center;" onclick="unlockPromoReview()" id="s10SubmitBtn">Пікір жіберу және промокод ашу ★</button>
           <div id="s10PromoBox" style="display:none;margin-top:12px;padding:10px 12px;border-radius:10px;background:rgba(212,168,67,0.14);border:1px solid var(--gold);text-align:center;">
-            <span style="font-size:11.5px;display:block;margin-bottom:4px;">🎉 Рақмет! Сыйлық промокодыңыз:</span>
+            <span style="font-size:11.5px;display:block;margin-bottom:4px;" id="s10PromoThanks">🎉 Рақмет! Сыйлық промокодыңыз:</span>
             <strong style="font-size:16px;color:var(--gold-light);letter-spacing:0.08em;">ASPAN-WAX</strong>
           </div>
         </div>
@@ -1310,54 +1404,8 @@
       <h2 class="slide-heading" id="s11Title">Пайдалы мақалалар және Жиі қойылатын сұрақтар</h2>
 
       <div class="guide-faq-grid">
-        <div style="display:flex;flex-direction:column;gap:10px;">
-          <div class="glass-card" style="padding:14px 16px;">
-            <span style="font-size:11px;color:var(--gold-light);font-weight:700;">Стиль гиді • 3 мин оқу</span>
-            <h4 style="font-size:15px;margin:4px 0;">Бет пішініне қарай шаш үлгісін қалай таңдау керек?</h4>
-            <p style="font-size:12px;color:var(--text-muted);">Сопақ, төртбұрыш және дөңгелек бет пішініне сай келетін үздік қию түрлері.</p>
-          </div>
-          <div class="glass-card" style="padding:14px 16px;">
-            <span style="font-size:11px;color:var(--gold-light);font-weight:700;">VIP Күтім • 4 мин оқу</span>
-            <h4 style="font-size:15px;margin:4px 0;">Корольдік қырынудың 5 басты артықшылығы</h4>
-            <p style="font-size:12px;color:var(--text-muted);">Ыстық орамал мен премиум майлар бет терісін қалай жаңартады?</p>
-          </div>
-          <div class="glass-card" style="padding:14px 16px;">
-            <span style="font-size:11px;color:var(--gold-light);font-weight:700;">Күнделікті күтім • 3 мин оқу</span>
-            <h4 style="font-size:15px;margin:4px 0;">Сақал күтіміне арналған негізгі 4 ереже</h4>
-            <p style="font-size:12px;color:var(--text-muted);">Сақал майы, тарақ және балауызды үй жағдайында дұрыс қолдану тәсілі.</p>
-          </div>
-        </div>
-
-        <div class="glass-card">
-          <h3 style="font-size:17px;margin-bottom:10px;">❓ Жиі қойылатын сұрақтар (FAQ)</h3>
-          <div class="faq-item" onclick="toggleFaqAcc(this)">
-            <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;">
-              <span>Алғашқы келуге 20% жеңілдікті қалай алуға болады?</span>
-              <span>▼</span>
-            </div>
-            <p style="font-size:12px;color:var(--text-muted);margin-top:6px;">
-              ASPAN Barber Shop-қа алғаш рет онлайн жазылған кезде таңдалған қызметке 20% жеңілдік автоматты түрде беріледі.
-            </p>
-          </div>
-          <div class="faq-item" onclick="toggleFaqAcc(this)">
-            <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;">
-              <span>10% кешбэк пен ASPAN-WAX промокоды қалай жұмыс істейді?</span>
-              <span>▼</span>
-            </div>
-            <p style="font-size:12px;color:var(--text-muted);margin-top:6px;">
-              Жеке кабинетте тіркелген әр клиентке қызмет пен косметикадан 10% бонус қайтарылады, ал пікір қалдырғанда балауыз сыйлыққа беріледі.
-            </p>
-          </div>
-          <div class="faq-item" onclick="toggleFaqAcc(this)">
-            <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;">
-              <span>5 қаладағы филиалдардың жұмыс уақыты қандай?</span>
-              <span>▼</span>
-            </div>
-            <p style="font-size:12px;color:var(--text-muted);margin-top:6px;">
-              Алматы, Астана, Шымкент, Ақтау және Қарағанды филиалдары күн сайын демалыссыз 10:00–21:00 аралығында жұмыс істейді.
-            </p>
-          </div>
-        </div>
+        <div id="s11ArticlesList" style="display:flex;flex-direction:column;gap:10px;"></div>
+        <div class="glass-card" id="s11FaqCard"></div>
       </div>
     </section>
 
@@ -1370,43 +1418,43 @@
       <div class="booking-grid">
         <div style="display:flex;flex-direction:column;gap:12px;">
           <div class="glass-card">
-            <span style="font-size:11px;color:var(--gold-light);font-weight:700;">📍 Бас филиал (5 қала желісі)</span>
+            <span style="font-size:11px;color:var(--gold-light);font-weight:700;" id="s12Card1Label">📍 Бас филиал (5 қала желісі)</span>
             <h4 style="font-size:16px;margin-top:4px;" id="s12SelectedAddr">Алматы қ., Абай даңғылы, 40</h4>
           </div>
           <div class="glass-card">
-            <span style="font-size:11px;color:var(--gold-light);font-weight:700;">📞 Күн сайын 10:00 – 21:00</span>
+            <span style="font-size:11px;color:var(--gold-light);font-weight:700;" id="s12Card2Label">📞 Күн сайын 10:00 – 21:00</span>
             <h4 style="font-size:16px;margin-top:4px;" id="s12SelectedPhone">+7 702 823 6736</h4>
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:8px;">
             <a href="https://wa.me/77028236736" target="_blank" class="btn-outline" style="text-decoration:none;flex:1;justify-content:center;">WhatsApp</a>
-            <a href="https://t.me/aspan_barbershop_bot" target="_blank" class="btn-outline" style="text-decoration:none;flex:1;justify-content:center;">Telegram Бот</a>
+            <a href="https://t.me/aspan_barbershop_bot" target="_blank" class="btn-outline" style="text-decoration:none;flex:1;justify-content:center;" id="s12TgLink">Telegram Бот</a>
           </div>
         </div>
 
         <div class="glass-card">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-            <h3 style="font-size:17px;">Онлайн жазылу формасы</h3>
-            <span class="brand-pill">-20% алғашқы келу</span>
+            <h3 style="font-size:17px;" id="s12FormTitle">Онлайн жазылу формасы</h3>
+            <span class="brand-pill" id="s12DiscountBadge">-20% алғашқы келу</span>
           </div>
 
-          <label style="font-size:11.5px;color:var(--text-muted);">Қала (5 филиал • 160 м²)</label>
+          <label style="font-size:11.5px;color:var(--text-muted);" id="s12LblCity">Қала (5 филиал • 160 м²)</label>
           <select id="s12CitySelect" class="form-field" onchange="syncSlide12Branch()"></select>
 
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
             <div>
-              <label style="font-size:11.5px;color:var(--text-muted);">Шебер</label>
-              <select id="s12BarberSelect" class="form-field"></select>
+              <label style="font-size:11.5px;color:var(--text-muted);" id="s12LblBarber">Шебер</label>
+              <select id="s12BarberSelect" class="form-field" onchange="hideBookingBanner()"></select>
             </div>
             <div>
-              <label style="font-size:11.5px;color:var(--text-muted);">Қызмет (+20% жеңілдік)</label>
-              <select id="s12ServiceSelect" class="form-field"></select>
+              <label style="font-size:11.5px;color:var(--text-muted);" id="s12LblService">Қызмет (+20% жеңілдік)</label>
+              <select id="s12ServiceSelect" class="form-field" onchange="hideBookingBanner()"></select>
             </div>
           </div>
 
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
             <div>
-              <label style="font-size:11.5px;color:var(--text-muted);">Уақыт (10:00 – 21:00)</label>
-              <select id="s12TimeSelect" class="form-field">
+              <label style="font-size:11.5px;color:var(--text-muted);" id="s12LblTime">Уақыт (10:00 – 21:00)</label>
+              <select id="s12TimeSelect" class="form-field" onchange="hideBookingBanner()">
                 <option>10:30</option>
                 <option>12:00</option>
                 <option selected>15:00</option>
@@ -1415,12 +1463,12 @@
               </select>
             </div>
             <div>
-              <label style="font-size:11.5px;color:var(--text-muted);">Есіміңіз / Телефон</label>
-              <input type="text" id="s12ClientInput" class="form-field" placeholder="+7 700 000 00 00" />
+              <label style="font-size:11.5px;color:var(--text-muted);" id="s12LblClient">Есіміңіз / Телефон</label>
+              <input type="text" id="s12ClientInput" class="form-field" placeholder="+7 700 000 00 00" oninput="hideBookingBanner()" />
             </div>
           </div>
 
-          <button type="button" class="btn-gold" style="width:100%;justify-content:center;" onclick="confirmFinalBooking()">Жазылуды растау ✓</button>
+          <button type="button" class="btn-gold" style="width:100%;justify-content:center;" onclick="confirmFinalBooking()" id="s12ConfirmBtn">Жазылуды растау ✓</button>
           <div id="s12SuccessBanner" style="display:none;margin-top:10px;padding:10px;border-radius:10px;background:rgba(34,197,94,0.14);border:1px solid var(--green);color:#86efac;font-size:12.5px;text-align:center;">
             ✓ Сіз сәтті жазылдыңыз! ASPAN Barber Shop сізді күтеді.
           </div>
@@ -1441,10 +1489,36 @@
   <div class="overview-modal" id="overviewModal" onclick="if(event.target===this) toggleOverview()">
     <div class="overview-box">
       <div style="display:flex;justify-content:space-between;align-items:center;">
-        <h3 style="font-family:'Playfair Display',serif;font-size:22px;">ASPAN Barber Shop — Барлық 12 бет</h3>
-        <button type="button" class="pill-btn" onclick="toggleOverview()">✕ Жабу</button>
+        <h3 style="font-family:'Playfair Display',serif;font-size:22px;" id="overviewModalTitle">ASPAN Barber Shop — Барлық 12 бет</h3>
+        <button type="button" class="pill-btn" onclick="toggleOverview()" id="overviewCloseBtn">✕ Жабу</button>
       </div>
       <div class="overview-grid" id="overviewGrid"></div>
+    </div>
+  </div>
+
+
+  <!-- CLIENT CABINET & ADMIN PANEL MODAL -->
+  <div class="workspace-modal" id="workspaceModal" onclick="if(event.target===this) closeWorkspaceModal()">
+    <div class="workspace-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap;">
+        <div>
+          <span class="kicker" id="wsModalKicker" style="margin-bottom:2px;">ASPAN WALLET & CRM</span>
+          <h3 style="font-family:'Playfair Display',serif;font-size:22px;" id="wsModalTitle">Жеке кабинет</h3>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="pill-btn" id="wsSwitchBtn" onclick="toggleWorkspaceMode()">Админ режимі</button>
+          <button type="button" class="pill-btn" onclick="closeWorkspaceModal()" id="wsCloseBtn">✕ Жабу</button>
+        </div>
+      </div>
+
+      <div id="wsSummaryRow" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px;"></div>
+
+      <div id="wsBookingsList" style="display:flex;flex-direction:column;gap:10px;margin-bottom:14px;"></div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;border-top:1px solid var(--border);padding-top:12px;">
+        <button type="button" class="btn-outline" style="padding:8px 14px;font-size:12px;" onclick="goToSlide(11); closeWorkspaceModal();" id="wsNewBookingBtn">+ Жаңа жазылу (12-бет)</button>
+        <button type="button" class="pill-btn" style="border-color:rgba(239,68,68,0.45);color:#fca5a5;" onclick="clearAllBookings()" id="wsClearBookingsBtn">Барлық жазбаны өшіру</button>
+      </div>
     </div>
   </div>
 
@@ -1453,73 +1527,78 @@
   <script>
     const branches = [
       {
-        id: "almaty", nameKk: "Алматы", nameRu: "Алматы", badge: "Флагман",
+        id: "almaty", nameKk: "Алматы", nameRu: "Алматы",
+        badgeKk: "Флагман", badgeRu: "Флагман",
         titleKk: "Алматы — Бас филиал", titleRu: "Алматы — Главный филиал",
         addrKk: "Алматы қ., Абай даңғылы, 40", addrRu: "г. Алматы, просп. Абая, 40",
         phone: "+7 702 823 6736",
         descKk: "Кең VIP күту аймағы, арнайы тегін автотұрақ және толық SPA күтім бөлмесі бар флагмандық кеңістік.",
         descRu: "Флагманское пространство с VIP-зоной ожидания, бесплатной парковкой и SPA-кабинетом.",
         barbers: [
-          { initials: "АТ", name: "Асхат Төлеуов", roleKk: "Аға барбер", roleRu: "Старший барбер", exp: "7 жыл", spec: "Fade & Классика", rating: "5,0" },
-          { initials: "ДС", name: "Данияр Сәрсенов", roleKk: "Барбер", roleRu: "Барбер", exp: "5 жыл", spec: "Skin Fade, сәндеу", rating: "4,9" },
-          { initials: "ЕБ", name: "Ерлан Болатұлы", roleKk: "Барбер", roleRu: "Барбер", exp: "4 жыл", spec: "Классика, сақал күтімі", rating: "4,9" },
-          { initials: "НӘ", name: "Нұрсұлтан Әлімов", roleKk: "Тағылымдамашы", roleRu: "Стажёр", exp: "1,5 жыл", spec: "Балалар қиюы, таза қию", rating: "4,8" }
+          { initials: "АТ", name: "Асхат Төлеуов", roleKk: "Аға барбер", roleRu: "Старший барбер", expKk: "7 жыл", expRu: "7 лет", specKk: "Fade & Классика", specRu: "Fade и классика", rating: "5,0" },
+          { initials: "ДС", name: "Данияр Сәрсенов", roleKk: "Барбер", roleRu: "Барбер", expKk: "5 жыл", expRu: "5 лет", specKk: "Skin Fade, сәндеу", specRu: "Skin Fade, укладка", rating: "4,9" },
+          { initials: "ЕБ", name: "Ерлан Болатұлы", roleKk: "Барбер", roleRu: "Барбер", expKk: "4 жыл", expRu: "4 года", specKk: "Классика, сақал күтімі", specRu: "Классика, уход за бородой", rating: "4,9" },
+          { initials: "НӘ", name: "Нұрсұлтан Әлімов", roleKk: "Тағылымдамашы", roleRu: "Стажёр", expKk: "1,5 жыл", expRu: "1,5 года", specKk: "Балалар қиюы, таза қию", specRu: "Детская стрижка, фейд", rating: "4,8" }
         ]
       },
       {
-        id: "astana", nameKk: "Астана", nameRu: "Астана", badge: "Елорда",
+        id: "astana", nameKk: "Астана", nameRu: "Астана",
+        badgeKk: "Елорда", badgeRu: "Столица",
         titleKk: "Астана — Мәңгілік Ел филиалы", titleRu: "Астана — Филиал Мангилик Ел",
         addrKk: "Астана қ., Мәңгілік Ел даңғылы, 24", addrRu: "г. Астана, просп. Мангилик Ел, 24",
         phone: "+7 702 823 6737",
         descKk: "Елорда төріндегі іскерлік стиль, мінсіз фейд және сақал күтімінің заманауи орталығы.",
         descRu: "Современный центр делового стиля, чистого фейда и королевского бритья в столице.",
         barbers: [
-          { initials: "ТҚ", name: "Темірлан Қайратов", roleKk: "Аға барбер", roleRu: "Старший барбер", exp: "8 жыл", spec: "Executive Cut, сақал", rating: "5,0" },
-          { initials: "МН", name: "Мақсат Нұрпейісов", roleKk: "Барбер", roleRu: "Барбер", exp: "4 жыл", spec: "Mid Fade, Quiff", rating: "4,9" },
-          { initials: "ӘЖ", name: "Әлішер Жұмабеков", roleKk: "Барбер", roleRu: "Барбер", exp: "3,5 жыл", spec: "Buzz & Fade", rating: "4,9" },
-          { initials: "СО", name: "Санжар Оспанов", roleKk: "Тағылымдамашы", roleRu: "Стажёр", exp: "1 жыл", spec: "Классика, балауыз", rating: "4,8" }
+          { initials: "ТҚ", name: "Темірлан Қайратов", roleKk: "Аға барбер", roleRu: "Старший барбер", expKk: "8 жыл", expRu: "8 лет", specKk: "Executive Cut, сақал", specRu: "Executive Cut, борода", rating: "5,0" },
+          { initials: "МН", name: "Мақсат Нұрпейісов", roleKk: "Барбер", roleRu: "Барбер", expKk: "4 жыл", expRu: "4 года", specKk: "Mid Fade, Quiff", specRu: "Mid Fade, Quiff", rating: "4,9" },
+          { initials: "ӘЖ", name: "Әлішер Жұмабеков", roleKk: "Барбер", roleRu: "Барбер", expKk: "3,5 жыл", expRu: "3,5 года", specKk: "Buzz & Fade", specRu: "Buzz и Fade", rating: "4,9" },
+          { initials: "СО", name: "Санжар Оспанов", roleKk: "Тағылымдамашы", roleRu: "Стажёр", expKk: "1 жыл", expRu: "1 год", specKk: "Классика, балауыз", specRu: "Классика, воск", rating: "4,8" }
         ]
       },
       {
-        id: "shymkent", nameKk: "Шымкент", nameRu: "Шымкент", badge: "Оңтүстік",
+        id: "shymkent", nameKk: "Шымкент", nameRu: "Шымкент",
+        badgeKk: "Оңтүстік", badgeRu: "Юг",
         titleKk: "Шымкент — Тәуке хан филиалы", titleRu: "Шымкент — Филиал Тауке хана",
         addrKk: "Шымкент қ., Тәуке хан даңғылы, 88", addrRu: "г. Шымкент, просп. Тауке хана, 88",
         phone: "+7 702 823 6738",
         descKk: "Оңтүстік қонақжайлылығы мен заманауи барбер-мәдениеті тоғысқан кеңістік.",
         descRu: "Южное гостеприимство и современный барбер-сервис с 8 профессиональными креслами.",
         barbers: [
-          { initials: "БТ", name: "Бағдат Тұрсынбаев", roleKk: "Аға барбер", roleRu: "Старший барбер", exp: "6,5 жыл", spec: "Қалың сақал, Sharp Fade", rating: "5,0" },
-          { initials: "БМ", name: "Бекзат Мұхтаров", roleKk: "Барбер", roleRu: "Барбер", exp: "4 жыл", spec: "French Crop, контур", rating: "4,9" },
-          { initials: "ДК", name: "Дәурен Кенжебаев", roleKk: "Барбер", roleRu: "Барбер", exp: "3 жыл", spec: "Taper Fade, укладка", rating: "4,8" },
-          { initials: "ЖС", name: "Жандос Сәдуақасов", roleKk: "Тағылымдамашы", roleRu: "Стажёр", exp: "1,5 жыл", spec: "Балалар қиюы", rating: "4,8" }
+          { initials: "БТ", name: "Бағдат Тұрсынбаев", roleKk: "Аға барбер", roleRu: "Старший барбер", expKk: "6,5 жыл", expRu: "6,5 лет", specKk: "Қалың сақал, Sharp Fade", specRu: "Густая борода, Sharp Fade", rating: "5,0" },
+          { initials: "БМ", name: "Бекзат Мұхтаров", roleKk: "Барбер", roleRu: "Барбер", expKk: "4 жыл", expRu: "4 года", specKk: "French Crop, контур", specRu: "French Crop, контур", rating: "4,9" },
+          { initials: "ДК", name: "Дәурен Кенжебаев", roleKk: "Барбер", roleRu: "Барбер", expKk: "3 жыл", expRu: "3 года", specKk: "Taper Fade, укладка", specRu: "Taper Fade, укладка", rating: "4,8" },
+          { initials: "ЖС", name: "Жандос Сәдуақасов", roleKk: "Тағылымдамашы", roleRu: "Стажёр", expKk: "1,5 жыл", expRu: "1,5 года", specKk: "Балалар қиюы", specRu: "Детская стрижка", rating: "4,8" }
         ]
       },
       {
-        id: "aktau", nameKk: "Ақтау", nameRu: "Актау", badge: "Каспий",
+        id: "aktau", nameKk: "Ақтау", nameRu: "Актау",
+        badgeKk: "Каспий", badgeRu: "Каспий",
         titleKk: "Ақтау — 14-шағынаудан филиалы", titleRu: "Актау — Филиал 14-й мкр.",
         addrKk: "Ақтау қ., 14-шағынаудан, 32", addrRu: "г. Актау, 14-й микрорайон, 32",
         phone: "+7 702 823 6739",
         descKk: "Каспий жағасындағы стильді лаунж аймақ және дәлме-дәл ерлер қиюы.",
         descRu: "Стильный лаунж у Каспия и точные мужские стрижки по стандарту ASPAN.",
         barbers: [
-          { initials: "АД", name: "Айбек Досанов", roleKk: "Аға барбер", roleRu: "Старший барбер", exp: "6 жыл", spec: "Zero Fade, сақал", rating: "5,0" },
-          { initials: "РҚ", name: "Расул Құрманов", roleKk: "Барбер", roleRu: "Барбер", exp: "4 жыл", spec: "Modern Cut, устара", rating: "4,9" },
-          { initials: "ТЕ", name: "Тимур Есенов", roleKk: "Барбер", roleRu: "Барбер", exp: "3 жыл", spec: "Классика, текстура", rating: "4,9" },
-          { initials: "МӘ", name: "Мирас Әбдіров", roleKk: "Тағылымдамашы", roleRu: "Стажёр", exp: "1 жыл", spec: "Таза қию, балауыз", rating: "4,8" }
+          { initials: "АД", name: "Айбек Досанов", roleKk: "Аға барбер", roleRu: "Старший барбер", expKk: "6 жыл", expRu: "6 лет", specKk: "Zero Fade, сақал", specRu: "Zero Fade, борода", rating: "5,0" },
+          { initials: "РҚ", name: "Расул Құрманов", roleKk: "Барбер", roleRu: "Барбер", expKk: "4 жыл", expRu: "4 года", specKk: "Modern Cut, устара", specRu: "Modern Cut, бритва", rating: "4,9" },
+          { initials: "ТЕ", name: "Тимур Есенов", roleKk: "Барбер", roleRu: "Барбер", expKk: "3 жыл", expRu: "3 года", specKk: "Классика, текстура", specRu: "Классика, текстура", rating: "4,9" },
+          { initials: "МӘ", name: "Мирас Әбдіров", roleKk: "Тағылымдамашы", roleRu: "Стажёр", expKk: "1 жыл", expRu: "1 год", specKk: "Таза қию, балауыз", specRu: "Чистый фейд, воск", rating: "4,8" }
         ]
       },
       {
-        id: "karaganda", nameKk: "Қарағанды", nameRu: "Караганда", badge: "Орталық",
+        id: "karaganda", nameKk: "Қарағанды", nameRu: "Караганда",
+        badgeKk: "Орталық", badgeRu: "Центр",
         titleKk: "Қарағанды — Бұқар жырау филиалы", titleRu: "Караганда — Филиал Бухар Жырау",
         addrKk: "Қарағанды қ., Бұқар жырау даңғылы, 50", addrRu: "г. Караганда, просп. Бухар Жырау, 50",
         phone: "+7 702 823 6740",
         descKk: "Қарағандыдағы нағыз ерлер мінезі, сапалы косметика және тәжірибелі шеберлер.",
         descRu: "Мужской характер, профессиональная косметика и опытные мастера в центре Караганды.",
         barbers: [
-          { initials: "НҚ", name: "Нұрбол Қасымов", roleKk: "Аға барбер", roleRu: "Старший барбер", exp: "7,5 жыл", spec: "Fade, корольдік қырыну", rating: "5,0" },
-          { initials: "ӘТ", name: "Әділет Төлегенов", roleKk: "Барбер", roleRu: "Барбер", exp: "4,5 жыл", spec: "Crop, контур", rating: "4,9" },
-          { initials: "ЕС", name: "Еркебұлан Сейітов", roleKk: "Барбер", roleRu: "Барбер", exp: "3,5 жыл", spec: "Классика, күтім", rating: "4,9" },
-          { initials: "СО", name: "Серік Омаров", roleKk: "Тағылымдамашы", roleRu: "Стажёр", exp: "1,5 жыл", spec: "Балалар қиюы", rating: "4,8" }
+          { initials: "НҚ", name: "Нұрбол Қасымов", roleKk: "Аға барбер", roleRu: "Старший барбер", expKk: "7,5 жыл", expRu: "7,5 лет", specKk: "Fade, корольдік қырыну", specRu: "Fade, королевское бритьё", rating: "5,0" },
+          { initials: "ӘТ", name: "Әділет Төлегенов", roleKk: "Барбер", roleRu: "Барбер", expKk: "4,5 жыл", expRu: "4,5 года", specKk: "Crop, контур", specRu: "Crop, контур", rating: "4,9" },
+          { initials: "ЕС", name: "Еркебұлан Сейітов", roleKk: "Барбер", roleRu: "Барбер", expKk: "3,5 жыл", expRu: "3,5 года", specKk: "Классика, күтім", specRu: "Классика, уход", rating: "4,9" },
+          { initials: "СО", name: "Серік Омаров", roleKk: "Тағылымдамашы", roleRu: "Стажёр", expKk: "1,5 жыл", expRu: "1,5 года", specKk: "Балалар қиюы", specRu: "Детская стрижка", rating: "4,8" }
         ]
       }
     ];
@@ -1546,12 +1625,151 @@
       { id: 6, nameKk: "ASPAN Кәсіби сусабын 300 мл", nameRu: "ASPAN Шампунь 300 мл", hold: "1/5", price: 5800 }
     ];
 
+    const reviewsData = [
+      {
+        authorKk: "Ерлан С. • Алматы (Абай, 40)", authorRu: "Ерлан С. • Алматы (Абая, 40)",
+        source: "★★★★★ 5,0 • 2GIS",
+        textKk: "«Аға барбер Асхат Төлеуовке жазылдым. Бет пішініме сай керемет fade жасап берді, алғашқы келуге 20% жеңілдік жасалды. Іші өте таза, 160 м² кең зал!»",
+        textRu: "«Записался к старшему барберу Асхату Толеуову. Сделал идеальный fade под форму лица и применили скидку 20% на первый визит. Просторный зал 160 м²!»"
+      },
+      {
+        authorKk: "Темірлан Қ. • Астана (Мәңгілік Ел, 24)", authorRu: "Темирлан К. • Астана (Мангилик Ел, 24)",
+        source: "★★★★★ 5,0 • Яндекс",
+        textKk: "«Корольдік қырыну (ыстық орамал) қызметін көрдім — деңгейі өте жоғары. ИИ-Кеңесші арқылы өзіме сай шаш балауызын да таңдап алдым.»",
+        textRu: "«Попробовал королевское бритьё с горячим полотенцем — уровень топ. Через ИИ-советчика сразу подобрал себе глину для укладки ASPAN.»"
+      },
+      {
+        authorKk: "Дәурен М. • Шымкент (Тәуке хан, 88)", authorRu: "Даурен М. • Шымкент (Тауке хана, 88)",
+        source: "★★★★★ 5,0 • 2GIS",
+        textKk: "«Ұлыммен бірге 'Әке мен бала' қызметіне келдік. 10% кешбэк бірден жеке кабинетке түсті. Нағыз ерлер атмосферасы!»",
+        textRu: "«Приходили с сыном на стрижку 'Отец + сын'. 10% кэшбэка сразу начислились в личный кабинет. Настоящая мужская атмосфера!»"
+      }
+    ];
+
+    const articlesData = [
+      {
+        tagKk: "Стиль гиді • 3 мин оқу", tagRu: "Гид по стилю • 3 мин чтения",
+        titleKk: "Бет пішініне қарай шаш үлгісін қалай таңдау керек?", titleRu: "Как подобрать стрижку по форме лица?",
+        descKk: "Сопақ, төртбұрыш және дөңгелек бет пішініне сай келетін үздік қию түрлері.", descRu: "Лучшие варианты стрижек для овальной, квадратной и круглой формы лица."
+      },
+      {
+        tagKk: "VIP Күтім • 4 мин оқу", tagRu: "VIP-уход • 4 мин чтения",
+        titleKk: "Корольдік қырынудың 5 басты артықшылығы", titleRu: "5 главных преимуществ королевского бритья",
+        descKk: "Ыстық орамал мен премиум майлар бет терісін қалай жаңартады?", descRu: "Как горячее полотенце и премиальные масла восстанавливают кожу лица."
+      },
+      {
+        tagKk: "Күнделікті күтім • 3 мин оқу", tagRu: "Ежедневный уход • 3 мин чтения",
+        titleKk: "Сақал күтіміне арналған негізгі 4 ереже", titleRu: "4 базовых правила ухода за бородой",
+        descKk: "Сақал майы, тарақ және балауызды үй жағдайында дұрыс қолдану тәсілі.", descRu: "Как правильно использовать масло, щётку и бальзам для бороды дома."
+      }
+    ];
+
+    const faqData = [
+      {
+        qKk: "Алғашқы келуге 20% жеңілдікті қалай алуға болады?", qRu: "Как получить скидку 20% на первый визит?",
+        aKk: "ASPAN Barber Shop-қа алғаш рет онлайн жазылған кезде таңдалған қызметке 20% жеңілдік автоматты түрде беріледі.",
+        aRu: "При первой онлайн-записи в любой из 5 филиалов ASPAN Barber Shop скидка 20% применяется автоматически."
+      },
+      {
+        qKk: "10% кешбэк пен ASPAN-WAX промокоды қалай жұмыс істейді?", qRu: "Как работают 10% кэшбэк и промокод ASPAN-WAX?",
+        aKk: "Жеке кабинетте тіркелген әр клиентке қызмет пен косметикадан 10% бонус қайтарылады, ал пікір қалдырғанда балауыз сыйлыққа беріледі.",
+        aRu: "С каждой оплаты услуг и косметики возвращается 10% бонусами в ASPAN Wallet, а за отзыв дарим воск по промокоду ASPAN-WAX."
+      },
+      {
+        qKk: "5 қаладағы филиалдардың жұмыс уақыты қандай?", qRu: "Какой график работы филиалов в 5 городах?",
+        aKk: "Алматы, Астана, Шымкент, Ақтау және Қарағанды филиалдары күн сайын демалыссыз 10:00–21:00 аралығында жұмыс істейді.",
+        aRu: "Филиалы в Алматы, Астане, Шымкенте, Актау и Караганде работают ежедневно без выходных с 10:00 до 21:00."
+      }
+    ];
+
+    const STORAGE_KEYS = {
+      cart: "aspan_v3_cart",
+      reviews: "aspan_v3_reviews",
+      promoUnlocked: "aspan_v3_promo_unlocked",
+      bookings: "aspan_v3_bookings",
+      lang: "aspan_v3_lang"
+    };
+
+    const defaultBookings = [
+      {
+        id: "BK-101",
+        cityId: "almaty",
+        cityKk: "Алматы",
+        cityRu: "Алматы",
+        barber: "Асхат Төлеуов",
+        serviceKk: "Ерлердің шаш қиюы",
+        serviceRu: "Мужская стрижка",
+        price: 5500,
+        time: "15:00",
+        client: "Ерлан С. (+7 701 555 12 34)",
+        status: "confirmed"
+      }
+    ];
+
+    function loadJsonStorage(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (raw === null) return fallback;
+        return JSON.parse(raw);
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function saveJsonStorage(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (e) {}
+    }
+
     let currentSlide = 0;
-    let lang = "kk";
+    let lang = loadJsonStorage(STORAGE_KEYS.lang, "kk");
+    if (lang !== "kk" && lang !== "ru") lang = "kk";
     let selectedCityIdx = 0;
+    let selectedTierIdx = 1;
     let barberFilter = "all";
     let serviceFilter = "all";
-    let miniCart = [{ id: 1, qty: 1 }];
+    let miniCart = loadJsonStorage(STORAGE_KEYS.cart, [{ id: 1, qty: 1 }]);
+    let customReviews = loadJsonStorage(STORAGE_KEYS.reviews, []);
+    let promoUnlocked = Boolean(loadJsonStorage(STORAGE_KEYS.promoUnlocked, false));
+    let bookingsList = loadJsonStorage(STORAGE_KEYS.bookings, defaultBookings);
+    let workspaceMode = "client";
+    let countUpTimers = [];
+
+    function animateSlide3Metrics() {
+      countUpTimers.forEach(id => cancelAnimationFrame(id));
+      countUpTimers = [];
+      const els = document.querySelectorAll("#presentationStage .slide:nth-child(3) [data-count-target]");
+      const duration = 850;
+      const startTime = performance.now();
+
+      els.forEach(el => {
+        const target = parseFloat(el.dataset.countTarget);
+        const decimals = parseInt(el.dataset.countDecimals || "0", 10);
+        const useComma = el.dataset.countComma === "1";
+        const suffix = el.dataset.countSuffix || "";
+
+        function step(now) {
+          const progress = Math.min((now - startTime) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const currentVal = target * eased;
+          let formatted;
+          if (decimals > 0) {
+            formatted = currentVal.toFixed(decimals);
+            if (useComma) formatted = formatted.replace(".", ",");
+          } else {
+            formatted = Math.round(currentVal).toString();
+          }
+          el.textContent = formatted + suffix;
+          if (progress < 1) {
+            const rafId = requestAnimationFrame(step);
+            countUpTimers.push(rafId);
+          }
+        }
+        const rafId = requestAnimationFrame(step);
+        countUpTimers.push(rafId);
+      });
+    }
 
     function updateLiveStatus() {
       const now = new Date();
@@ -1584,6 +1802,7 @@
       document.getElementById("prevBtn").disabled = currentSlide === 0;
       document.getElementById("nextBtn").disabled = currentSlide === slides.length - 1;
 
+      if (currentSlide === 2) animateSlide3Metrics();
       renderDots();
       renderOverviewGrid();
     }
@@ -1633,7 +1852,7 @@
       selectedCityIdx = idx;
       const b = branches[idx];
       document.querySelectorAll("#s2CityTabs .city-tab").forEach((el, i) => el.classList.toggle("active", i === idx));
-      document.getElementById("s2BranchBadge").textContent = b.badge;
+      document.getElementById("s2BranchBadge").textContent = lang === "ru" ? b.badgeRu : b.badgeKk;
       document.getElementById("s2BranchName").textContent = lang === "ru" ? b.titleRu : b.titleKk;
       document.getElementById("s2BranchDesc").textContent = lang === "ru" ? b.descRu : b.descKk;
       document.getElementById("s2ValAddr").textContent = lang === "ru" ? b.addrRu : b.addrKk;
@@ -1659,6 +1878,7 @@
 
     /* Slide 4 Tiers */
     function selectTier(idx) {
+      selectedTierIdx = idx;
       [0, 1, 2].forEach(i => document.getElementById(`tierCard${i}`).classList.toggle("selected", i === idx));
       const names = lang === "ru" ? ["Стажёр", "Барбер", "Старший барбер"] : ["Тағылымдамашы", "Барбер", "Аға барбер"];
       const notes = lang === "ru"
@@ -1707,8 +1927,8 @@
             <span class="barber-star">★ ${m.rating}</span>
           </div>
           <div class="barber-meta-line">
-            ${lang === "ru" ? "Опыт" : "Тәжірибе"}: ${m.exp}<br/>
-            ${lang === "ru" ? "Профиль" : "Бағыт"}: ${m.spec}
+            ${lang === "ru" ? "Опыт" : "Тәжірибе"}: ${lang === "ru" ? m.expRu : m.expKk}<br/>
+            ${lang === "ru" ? "Профиль" : "Бағыт"}: ${lang === "ru" ? m.specRu : m.specKk}
           </div>
           <button type="button" class="btn-card-book" onclick="quickBookBarber('${m.cityId}', '${m.name}')">
             ${lang === "ru" ? "Записаться →" : "Жазылу →"}
@@ -1746,6 +1966,10 @@
         </button>
       `).join("");
 
+      const t1 = lang === "ru" ? "Стажёр" : "Тағылымдамашы";
+      const t2 = lang === "ru" ? "Барбер" : "Барбер";
+      const t3 = lang === "ru" ? "Старший барбер" : "Аға барбер";
+
       const grid = document.getElementById("s6ServicesGrid");
       grid.innerHTML = servicesList
         .filter(s => serviceFilter === "all" || s.cat === serviceFilter)
@@ -1756,9 +1980,9 @@
               <span style="font-size:11px;color:var(--text-muted);">${s.time}</span>
             </div>
             <div class="service-prices">
-              <span class="price-pill" title="Тағылымдамашы">${s.p1}</span>
-              <span class="price-pill" title="Барбер">${s.p2}</span>
-              <span class="price-pill" title="Аға барбер" style="border-color:var(--gold);">${s.p3}</span>
+              <span class="price-pill" title="${t1}">${s.p1}</span>
+              <span class="price-pill" title="${t2}">${s.p2}</span>
+              <span class="price-pill" title="${t3}" style="border-color:var(--gold);">${s.p3}</span>
             </div>
           </div>
         `).join("");
@@ -1767,16 +1991,17 @@
     /* Slide 7 Cosmetics & Mini Cart */
     function renderCosmeticsSlide() {
       const grid = document.getElementById("s7ProductsGrid");
+      const addLabel = lang === "ru" ? "+ В корзину" : "+ Себетке";
       grid.innerHTML = productsList.map(p => `
         <div class="prod-card">
           <div style="display:flex;justify-content:space-between;font-size:10.5px;color:var(--gold-light);">
             <span>ASPAN Care</span>
-            <span>Hold ${p.hold}</span>
+            <span>${lang === "ru" ? "Фиксация" : "Hold"} ${p.hold}</span>
           </div>
           <strong style="font-size:12.5px;">${lang === "ru" ? p.nameRu : p.nameKk}</strong>
           <div style="display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:6px;">
             <strong style="font-size:13px;color:var(--gold-light);">${p.price.toLocaleString("ru-RU")} ₸</strong>
-            <button type="button" class="btn-card-book" style="width:auto;padding:5px 10px;" onclick="addMiniCart(${p.id})">+ Себетке</button>
+            <button type="button" class="btn-card-book" style="width:auto;padding:5px 10px;" onclick="addMiniCart(${p.id})">${addLabel}</button>
           </div>
         </div>
       `).join("");
@@ -1787,28 +2012,65 @@
       const found = miniCart.find(i => i.id === id);
       if (found) found.qty += 1;
       else miniCart.push({ id, qty: 1 });
+      saveJsonStorage(STORAGE_KEYS.cart, miniCart);
       renderMiniCart();
       showToastMsg(lang === "ru" ? "Добавлено в корзину" : "Себетке қосылды");
+    }
+
+    function changeMiniCartQty(id, delta) {
+      const idx = miniCart.findIndex(i => i.id === id);
+      if (idx === -1) return;
+      miniCart[idx].qty += delta;
+      if (miniCart[idx].qty <= 0) {
+        miniCart.splice(idx, 1);
+      }
+      saveJsonStorage(STORAGE_KEYS.cart, miniCart);
+      renderMiniCart();
+    }
+
+    function clearMiniCart() {
+      miniCart = [];
+      saveJsonStorage(STORAGE_KEYS.cart, miniCart);
+      renderMiniCart();
+      showToastMsg(lang === "ru" ? "Корзина очищена" : "Себет тазартылды");
+    }
+
+    function checkoutMiniCart() {
+      if (!miniCart.length) {
+        showToastMsg(lang === "ru" ? "Добавьте товар в корзину" : "Алдымен себетке өнім қосыңыз");
+        return;
+      }
+      showToastMsg(lang === "ru" ? "Заказ оформлен через Apple Pay / Kaspi!" : "Apple Pay / Kaspi арқылы тапсырыс қабылданды!");
     }
 
     function renderMiniCart() {
       const list = document.getElementById("s7CartItemsList");
       let total = 0;
       let count = 0;
-      list.innerHTML = miniCart.map(item => {
-        const p = productsList.find(x => x.id === item.id);
-        if (!p) return "";
-        total += p.price * item.qty;
-        count += item.qty;
-        return `
-          <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;background:rgba(12,11,9,0.6);padding:8px 10px;border-radius:8px;">
-            <span>${lang === "ru" ? p.nameRu : p.nameKk} × ${item.qty}</span>
-            <strong style="color:var(--gold-light);">${(p.price * item.qty).toLocaleString("ru-RU")} ₸</strong>
-          </div>
-        `;
-      }).join("");
 
-      document.getElementById("s7CartCountBadge").textContent = `${count} ${lang === "ru" ? "товар" : "өнім"}`;
+      if (!miniCart.length) {
+        list.innerHTML = `<div style="font-size:12px;color:var(--text-muted);text-align:center;padding:16px 8px;">${lang === "ru" ? "Корзина пока пуста" : "Себет әзірге бос"}</div>`;
+      } else {
+        list.innerHTML = miniCart.map(item => {
+          const p = productsList.find(x => x.id === item.id);
+          if (!p) return "";
+          total += p.price * item.qty;
+          count += item.qty;
+          return `
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;background:rgba(12,11,9,0.6);padding:8px 10px;border-radius:8px;">
+              <span style="flex:1;min-width:0;">${lang === "ru" ? p.nameRu : p.nameKk}</span>
+              <div class="cart-qty-controls">
+                <button type="button" class="cart-mini-btn" onclick="changeMiniCartQty(${p.id}, -1)">−</button>
+                <span style="min-width:16px;text-align:center;font-weight:700;">${item.qty}</span>
+                <button type="button" class="cart-mini-btn" onclick="changeMiniCartQty(${p.id}, 1)">+</button>
+              </div>
+              <strong style="color:var(--gold-light);white-space:nowrap;">${(p.price * item.qty).toLocaleString("ru-RU")} ₸</strong>
+            </div>
+          `;
+        }).join("");
+      }
+
+      document.getElementById("s7CartCountBadge").textContent = `${count} ${lang === "ru" ? "шт." : "өнім"}`;
       document.getElementById("s7TotalAmount").textContent = `${total.toLocaleString("ru-RU")} ₸`;
       document.getElementById("s7BonusAmount").textContent = `+${Math.round(total * 0.1).toLocaleString("ru-RU")} ₸`;
     }
@@ -1851,6 +2113,60 @@
       document.getElementById("s8AiOutput").innerHTML = lang === "ru" ? item.ansRu : item.ansKk;
     }
 
+    function submitCustomAiQuestion() {
+      const input = document.getElementById("s8AiCustomInput");
+      if (!input) return;
+      const q = input.value.trim();
+      if (!q) {
+        showToastMsg(lang === "ru" ? "Введите ваш вопрос" : "Сұрағыңызды жазыңыз");
+        return;
+      }
+      const ql = q.toLowerCase();
+      const isRu = lang === "ru";
+      let reply = "";
+
+      if (ql.includes("астана") || ql.includes("алматы") || ql.includes("шымкент") || ql.includes("ақтау") || ql.includes("актау") || ql.includes("қарағанды") || ql.includes("караганда") || ql.includes("филиал") || ql.includes("қала") || ql.includes("город") || ql.includes("мекенжай") || ql.includes("адрес")) {
+        const matched = branches.find(b =>
+          ql.includes(b.nameKk.toLowerCase()) || ql.includes(b.nameRu.toLowerCase())
+        );
+        if (matched) {
+          reply = isRu
+            ? `Филиал <strong>${matched.titleRu}</strong> (${matched.addrRu}, 160 м², 8 кресел) работает ежедневно 10:00–21:00, тел.: ${matched.phone}.`
+            : `<strong>${matched.titleKk}</strong> (${matched.addrKk}, 160 м², 8 кресло) күн сайын 10:00–21:00 жұмыс істейді, тел.: ${matched.phone}.`;
+        } else {
+          reply = isRu
+            ? "У нас 5 филиалов (Алматы, Астана, Шымкент, Актау, Караганда) — по 160 м² и 8 кресел в каждом, график 10:00–21:00."
+            : "Бізде 5 филиал бар (Алматы, Астана, Шымкент, Ақтау, Қарағанды) — әрқайсысы 160 м² және 8 кресло, жұмыс уақыты 10:00–21:00.";
+        }
+      } else if (ql.includes("сақал") || ql.includes("бород") || ql.includes("қырыну") || ql.includes("брить") || ql.includes("фейд") || ql.includes("fade") || ql.includes("стриж") || ql.includes("қию") || ql.includes("шаш")) {
+        reply = isRu
+          ? "Для чёткого контура рекомендуем <strong>Fade</strong> или <strong>Crop</strong>, а для бороды — моделирование с горячим полотенцем (королевское бритьё). Записаться можно на 12-м слайде."
+          : "Айқын контур үшін <strong>Fade</strong> немесе <strong>Crop</strong>, ал сақалға ыстық орамалмен корольдік қырыну ұсынамыз. 12-бетте онлайн жазылуға болады.";
+      } else if (ql.includes("баға") || ql.includes("цен") || ql.includes("сколько") || ql.includes("қанша") || ql.includes("стоим")) {
+        reply = isRu
+          ? "Стрижка стоит от 3 000 ₸ (Стажёр) до 6 500 ₸ (Старший барбер), комплекс стрижка + борода — от 4 000 ₸ до 9 000 ₸, SPA-уход — до 11 000 ₸."
+          : "Шаш қию бағасы 3 000 ₸-ден (Тағылымдамашы) 6 500 ₸-ге (Аға барбер) дейін, шаш + сақал — 4 000 ₸–9 000 ₸, SPA күтім — 11 000 ₸-ге дейін.";
+      } else if (ql.includes("жеңілдік") || ql.includes("скидк") || ql.includes("20%") || ql.includes("кэшбэк") || ql.includes("кешбэк") || ql.includes("бонус") || ql.includes("промокод") || ql.includes("wax")) {
+        reply = isRu
+          ? "На первый визит действует <strong>скидка 20%</strong>, с каждой оплаты начисляется <strong>10% кэшбэк</strong>, а за отзыв доступен промокод <strong>ASPAN-WAX</strong>."
+          : "Алғашқы келуге <strong>20% жеңілдік</strong>, әр төлемге <strong>10% кешбэк</strong> беріледі, ал пікір қалдырғанда <strong>ASPAN-WAX</strong> промокоды ашылады.";
+      } else if (ql.includes("косметик") || ql.includes("балауыз") || ql.includes("воск") || ql.includes("глина") || ql.includes("май") || ql.includes("масло") || ql.includes("паста")) {
+        reply = isRu
+          ? "В линейке ASPAN Care есть глина Clay (7 800 ₸), матовая паста (7 500 ₸), масло для бороды (6 900 ₸) и бальзам (6 400 ₸). Товары можно добавить в корзину на 7-м слайде."
+          : "ASPAN Care желісінде Clay балшығы (7 800 ₸), күңгірт паста (7 500 ₸), сақал майы (6 900 ₸) және бальзамы (6 400 ₸) бар. 7-беттен себетке қосуға болады.";
+      } else {
+        reply = isRu
+          ? `По вопросу «${q}»: в ASPAN Barber Shop доступны стрижки, моделирование бороды, VIP/SPA-уход, скидка 20% на первый визит и 10% кэшбэк во всех 5 городах.`
+          : `«${q}» сұрағы бойынша: ASPAN Barber Shop-та шаш қию, сақал сәндеу, VIP/SPA күтім, алғашқы келуге 20% жеңілдік және 5 қалада 10% кешбэк қолжетімді.`;
+      }
+
+      document.getElementById("s8AiOutput").innerHTML = `
+        <div style="font-size:11.5px;color:var(--gold-light);margin-bottom:4px;">${isRu ? "Ваш вопрос:" : "Сіздің сұрағыңыз:"} «${q}»</div>
+        <div>${reply}</div>
+      `;
+      input.value = "";
+    }
+
     /* Slide 9 Cashback */
     function updateCashback(val) {
       const num = Number(val) || 15000;
@@ -1869,9 +2185,80 @@
     }
 
     /* Slide 10 & 11 */
+    function renderReviewsSlide() {
+      const list = document.getElementById("s10ReviewsList");
+      const combined = [...customReviews, ...reviewsData];
+      list.innerHTML = combined.map(r => {
+        const author = r.authorCustom || (lang === "ru" ? r.authorRu : r.authorKk);
+        const text = r.textCustom || (lang === "ru" ? r.textRu : r.textKk);
+        const src = r.source || "★★★★★ 5,0 • 2GIS";
+        return `
+          <div class="glass-card" style="padding:12px 15px;">
+            <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:5px;">
+              <strong>${author}</strong>
+              <span style="color:var(--gold-light);">${src}</span>
+            </div>
+            <p style="font-size:12px;color:var(--text-muted);line-height:1.45;">
+              ${text}
+            </p>
+          </div>
+        `;
+      }).join("");
+      const promoBox = document.getElementById("s10PromoBox");
+      if (promoBox) promoBox.style.display = promoUnlocked ? "block" : "none";
+    }
+
     function unlockPromoReview() {
+      const authorEl = document.getElementById("s10AuthorInput");
+      const textEl = document.getElementById("s10TextInput");
+      const authorVal = (authorEl ? authorEl.value.trim() : "");
+      const textVal = (textEl ? textEl.value.trim() : "");
+
+      if (authorVal || textVal) {
+        const newRev = {
+          authorCustom: authorVal || (lang === "ru" ? "Гость ASPAN" : "ASPAN қонағы"),
+          textCustom: textVal ? `«${textVal}»` : (lang === "ru" ? "«Отличный сервис и атмосфера!»" : "«Керемет сервис пен атмосфера!»"),
+          source: lang === "ru" ? "★★★★★ 5,0 • Отзыв" : "★★★★★ 5,0 • Пікір"
+        };
+        customReviews.unshift(newRev);
+        saveJsonStorage(STORAGE_KEYS.reviews, customReviews);
+        if (authorEl) authorEl.value = "";
+        if (textEl) textEl.value = "";
+        renderReviewsSlide();
+      }
+
+      promoUnlocked = true;
+      saveJsonStorage(STORAGE_KEYS.promoUnlocked, true);
       document.getElementById("s10PromoBox").style.display = "block";
-      showToastMsg("ASPAN-WAX!");
+      showToastMsg(lang === "ru" ? "Отзыв сохранён, промокод ASPAN-WAX открыт!" : "Пікір сақталды, ASPAN-WAX промокоды ашылды!");
+    }
+
+    function renderGuideAndFaq() {
+      const artWrap = document.getElementById("s11ArticlesList");
+      artWrap.innerHTML = articlesData.map(a => `
+        <div class="glass-card" style="padding:14px 16px;">
+          <span style="font-size:11px;color:var(--gold-light);font-weight:700;">${lang === "ru" ? a.tagRu : a.tagKk}</span>
+          <h4 style="font-size:15px;margin:4px 0;">${lang === "ru" ? a.titleRu : a.titleKk}</h4>
+          <p style="font-size:12px;color:var(--text-muted);">${lang === "ru" ? a.descRu : a.descKk}</p>
+        </div>
+      `).join("");
+
+      const faqCard = document.getElementById("s11FaqCard");
+      const faqHeading = lang === "ru" ? "❓ Часто задаваемые вопросы (FAQ)" : "❓ Жиі қойылатын сұрақтар (FAQ)";
+      faqCard.innerHTML = `
+        <h3 style="font-size:17px;margin-bottom:10px;">${faqHeading}</h3>
+        ${faqData.map(f => `
+          <div class="faq-item" onclick="toggleFaqAcc(this)">
+            <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;gap:8px;">
+              <span>${lang === "ru" ? f.qRu : f.qKk}</span>
+              <span>▼</span>
+            </div>
+            <p style="font-size:12px;color:var(--text-muted);margin-top:6px;">
+              ${lang === "ru" ? f.aRu : f.aKk}
+            </p>
+          </div>
+        `).join("")}
+      `;
     }
 
     function toggleFaqAcc(el) {
@@ -1880,21 +2267,34 @@
     }
 
     /* Slide 12 Booking Form */
-    function initSlide12Form() {
+    function initSlide12Form(preserveSelection = false) {
       const citySel = document.getElementById("s12CitySelect");
+      const barberSel = document.getElementById("s12BarberSelect");
+      const srvSel = document.getElementById("s12ServiceSelect");
+
+      const prevCity = preserveSelection ? citySel.value : "";
+      const prevBarber = preserveSelection ? barberSel.value : "";
+      const prevService = preserveSelection ? srvSel.value : "";
+
       citySel.innerHTML = branches.map(b =>
         `<option value="${b.id}">${lang === "ru" ? b.addrRu : b.addrKk}</option>`
       ).join("");
+      if (prevCity && branches.some(b => b.id === prevCity)) {
+        citySel.value = prevCity;
+      }
 
-      const srvSel = document.getElementById("s12ServiceSelect");
       srvSel.innerHTML = servicesList.map(s =>
         `<option value="${s.nameKk}">${lang === "ru" ? s.nameRu : s.nameKk} (${s.p2})</option>`
       ).join("");
+      if (prevService && servicesList.some(s => s.nameKk === prevService)) {
+        srvSel.value = prevService;
+      }
 
-      syncSlide12Branch();
+      syncSlide12Branch(prevBarber);
     }
 
     function syncSlide12Branch(preselectBarber) {
+      hideBookingBanner();
       const cityId = document.getElementById("s12CitySelect").value;
       const b = branches.find(x => x.id === cityId) || branches[0];
       document.getElementById("s12SelectedAddr").textContent = lang === "ru" ? b.addrRu : b.addrKk;
@@ -1904,22 +2304,355 @@
       barberSel.innerHTML = b.barbers.map(m =>
         `<option value="${m.name}">${m.name} (${lang === "ru" ? m.roleRu : m.roleKk})</option>`
       ).join("");
-      if (preselectBarber) barberSel.value = preselectBarber;
+      if (preselectBarber && b.barbers.some(m => m.name === preselectBarber)) {
+        barberSel.value = preselectBarber;
+      }
+    }
+
+    function hideBookingBanner() {
+      const banner = document.getElementById("s12SuccessBanner");
+      if (banner) banner.style.display = "none";
+    }
+
+    function parsePriceNum(pStr) {
+      return Number(String(pStr || "5500").replace(/[^0-9]/g, "")) || 5500;
+    }
+
+    function updateWorkspaceBadges() {
+      const cabBadge = document.getElementById("s9CabBadge");
+      const admBadge = document.getElementById("s9AdmBadge");
+      const activeCount = bookingsList.filter(b => b.status !== "cancelled").length;
+      if (cabBadge) {
+        cabBadge.textContent = lang === "ru" ? `${activeCount} запис.` : `${activeCount} жазба`;
+      }
+      if (admBadge) {
+        admBadge.textContent = lang === "ru" ? `Всего: ${bookingsList.length}` : `Барлығы: ${bookingsList.length}`;
+      }
     }
 
     function confirmFinalBooking() {
-      document.getElementById("s12SuccessBanner").style.display = "block";
-      showToastMsg(lang === "ru" ? "Запись подтверждена!" : "Жазылу расталды!");
+      const citySel = document.getElementById("s12CitySelect");
+      const barberSel = document.getElementById("s12BarberSelect");
+      const srvSel = document.getElementById("s12ServiceSelect");
+      const timeSel = document.getElementById("s12TimeSelect");
+      const clientInput = document.getElementById("s12ClientInput");
+      const branch = branches.find(x => x.id === citySel.value) || branches[0];
+      const srv = servicesList.find(x => x.nameKk === srvSel.value) || servicesList[0];
+
+      const cityName = lang === "ru" ? branch.nameRu : branch.nameKk;
+      const srvName = lang === "ru" ? srv.nameRu : srv.nameKk;
+      const barberName = barberSel.value;
+      const timeVal = timeSel.value;
+      const clientVal = (clientInput && clientInput.value.trim()) ? clientInput.value.trim() : (lang === "ru" ? "Клиент ASPAN" : "ASPAN қонағы");
+      const basePrice = parsePriceNum(srv.p2);
+      const discountedPrice = Math.round(basePrice * 0.8);
+
+      const newBooking = {
+        id: "BK-" + String(Math.floor(100 + Math.random() * 899)),
+        cityId: branch.id,
+        cityKk: branch.nameKk,
+        cityRu: branch.nameRu,
+        barber: barberName,
+        serviceKk: srv.nameKk,
+        serviceRu: srv.nameRu,
+        price: discountedPrice,
+        time: timeVal,
+        client: clientVal,
+        status: "confirmed"
+      };
+
+      bookingsList.unshift(newBooking);
+      saveJsonStorage(STORAGE_KEYS.bookings, bookingsList);
+      updateWorkspaceBadges();
+
+      const banner = document.getElementById("s12SuccessBanner");
+      banner.textContent = lang === "ru"
+        ? `✓ Запись подтверждена: ${cityName}, мастер ${barberName}, «${srvName}» в ${timeVal} (${discountedPrice.toLocaleString("ru-RU")} ₸ с -20%).`
+        : `✓ Сіз сәтті жазылдыңыз: ${cityName}, шебер ${barberName}, «${srvName}», сағат ${timeVal} (-20% жеңілдікпен ${discountedPrice.toLocaleString("ru-RU")} ₸).`;
+      banner.style.display = "block";
+      showToastMsg(lang === "ru" ? "Запись сохранена в Кабинете и Админке!" : "Жазылу Кабинет пен Админкаға сақталды!");
+    }
+
+    function openWorkspaceModal(mode) {
+      workspaceMode = mode || "client";
+      renderWorkspaceModal();
+      document.getElementById("workspaceModal").classList.add("active");
+    }
+
+    function closeWorkspaceModal() {
+      document.getElementById("workspaceModal").classList.remove("active");
+    }
+
+    function toggleWorkspaceMode() {
+      workspaceMode = workspaceMode === "client" ? "admin" : "client";
+      renderWorkspaceModal();
+    }
+
+    function setBookingStatus(id, nextStatus) {
+      bookingsList = bookingsList.map(b => b.id === id ? { ...b, status: nextStatus } : b);
+      saveJsonStorage(STORAGE_KEYS.bookings, bookingsList);
+      updateWorkspaceBadges();
+      renderWorkspaceModal();
+      showToastMsg(lang === "ru" ? "Статус записи обновлён" : "Жазба күйі жаңартылды");
+    }
+
+    function removeBookingItem(id) {
+      bookingsList = bookingsList.filter(b => b.id !== id);
+      saveJsonStorage(STORAGE_KEYS.bookings, bookingsList);
+      updateWorkspaceBadges();
+      renderWorkspaceModal();
+      showToastMsg(lang === "ru" ? "Запись удалена" : "Жазба жойылды");
+    }
+
+    function clearAllBookings() {
+      bookingsList = [];
+      saveJsonStorage(STORAGE_KEYS.bookings, bookingsList);
+      updateWorkspaceBadges();
+      renderWorkspaceModal();
+      showToastMsg(lang === "ru" ? "Все записи очищены" : "Барлық жазба тазартылды");
+    }
+
+    function renderWorkspaceModal() {
+      const isRu = lang === "ru";
+      const isAdmin = workspaceMode === "admin";
+
+      document.getElementById("wsModalKicker").textContent = isAdmin
+        ? (isRu ? "АДМИН-ПАНЕЛЬ • 5 ФИЛИАЛОВ (800 М² / 40 КРЕСЕЛ)" : "АДМИН ПАНЕЛІ • 5 ФИЛИАЛ (800 М² / 40 КРЕСЛО)")
+        : (isRu ? "ЛИЧНЫЙ КАБИНЕТ • ASPAN WALLET" : "ЖЕКЕ КАБИНЕТ • ASPAN WALLET");
+      document.getElementById("wsModalTitle").textContent = isAdmin
+        ? (isRu ? "Админ-режим: управление записями" : "Админ режимі: жазбаларды басқару")
+        : (isRu ? "Личный кабинет клиента" : "Клиенттің жеке кабинеті");
+      document.getElementById("wsSwitchBtn").textContent = isAdmin
+        ? (isRu ? "👤 Личный кабинет" : "👤 Жеке кабинет")
+        : (isRu ? "🛡️ Админ-режим" : "🛡️ Админ режимі");
+      document.getElementById("wsCloseBtn").textContent = isRu ? "✕ Закрыть" : "✕ Жабу";
+      document.getElementById("wsNewBookingBtn").textContent = isRu ? "+ Новая запись (12-й слайд)" : "+ Жаңа жазылу (12-бет)";
+      document.getElementById("wsClearBookingsBtn").textContent = isRu ? "Очистить все записи" : "Барлық жазбаны өшіру";
+
+      const validBookings = bookingsList.filter(b => b.status !== "cancelled");
+      const totalSpent = validBookings.reduce((acc, b) => acc + (Number(b.price) || 0), 0);
+      const totalBonus = Math.round(totalSpent * 0.1);
+
+      document.getElementById("wsSummaryRow").innerHTML = `
+        <div class="meta-mini"><span>${isRu ? "Активные записи" : "Белсенді жазбалар"}</span><strong>${validBookings.length}</strong></div>
+        <div class="meta-mini"><span>${isRu ? "Сумма визитов" : "Жалпы сома"}</span><strong>${totalSpent.toLocaleString("ru-RU")} ₸</strong></div>
+        <div class="meta-mini"><span>${isRu ? "10% Кэшбэк баланс" : "10% Кешбэк баланс"}</span><strong>+${totalBonus.toLocaleString("ru-RU")} ₸</strong></div>
+      `;
+
+      const listEl = document.getElementById("wsBookingsList");
+      if (!bookingsList.length) {
+        listEl.innerHTML = `<div class="glass-card" style="text-align:center;color:var(--text-muted);font-size:13px;">${isRu ? "Записей пока нет. Создайте запись на 12-м слайде." : "Жазбалар әзірге жоқ. 12-бетте жазылу жасаңыз."}</div>`;
+        return;
+      }
+
+      const statusLabels = {
+        confirmed: isRu ? "Подтверждена" : "Расталды",
+        done: isRu ? "Завершена" : "Аяқталды",
+        cancelled: isRu ? "Отменена" : "Бас тартылды"
+      };
+
+      listEl.innerHTML = bookingsList.map(b => {
+        const cityLbl = isRu ? b.cityRu : b.cityKk;
+        const srvLbl = isRu ? b.serviceRu : b.serviceKk;
+        const badgeClass = b.status === "done" ? "status-done" : (b.status === "cancelled" ? "status-cancelled" : "status-confirmed");
+
+        const actionsHtml = isAdmin
+          ? `
+            <button type="button" class="pill-btn" style="padding:5px 10px;font-size:11px;" onclick="setBookingStatus('${b.id}', 'done')">${isRu ? "Завершить" : "Аяқтау"}</button>
+            <button type="button" class="pill-btn" style="padding:5px 10px;font-size:11px;" onclick="setBookingStatus('${b.id}', 'cancelled')">${isRu ? "Отменить" : "Болдырмау"}</button>
+            <button type="button" class="pill-btn" style="padding:5px 10px;font-size:11px;border-color:rgba(239,68,68,0.45);color:#fca5a5;" onclick="removeBookingItem('${b.id}')">✕</button>
+          `
+          : `
+            ${b.status !== "cancelled" ? `<button type="button" class="pill-btn" style="padding:5px 10px;font-size:11px;" onclick="setBookingStatus('${b.id}', 'cancelled')">${isRu ? "Отменить" : "Болдырмау"}</button>` : ""}
+            <button type="button" class="pill-btn" style="padding:5px 10px;font-size:11px;" onclick="removeBookingItem('${b.id}')">${isRu ? "Удалить" : "Өшіру"}</button>
+          `;
+
+        return `
+          <div class="booking-row-card">
+            <div style="min-width:220px;flex:1;">
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;flex-wrap:wrap;">
+                <strong style="font-size:13px;color:var(--gold-light);">${b.id} • ${cityLbl} • ${b.time}</strong>
+                <span class="status-badge ${badgeClass}">${statusLabels[b.status] || statusLabels.confirmed}</span>
+              </div>
+              <div style="font-size:12.5px;"><strong>${srvLbl}</strong> — ${b.barber}</div>
+              <div style="font-size:11.5px;color:var(--text-muted);">${isRu ? "Клиент" : "Клиент"}: ${b.client} • <strong>${Number(b.price || 0).toLocaleString("ru-RU")} ₸</strong></div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              ${actionsHtml}
+            </div>
+          </div>
+        `;
+      }).join("");
     }
 
     function setLang(newLang) {
       lang = newLang;
+      saveJsonStorage(STORAGE_KEYS.lang, lang);
       document.getElementById("btnLangKk").classList.toggle("active", lang === "kk");
       document.getElementById("btnLangRu").classList.toggle("active", lang === "ru");
 
-      document.getElementById("btnAllSlidesText").textContent = lang === "ru" ? "Все 12 слайдов" : "Барлық 12 бет";
-      document.getElementById("prevBtnText").textContent = lang === "ru" ? "Назад" : "Алдыңғы";
-      document.getElementById("nextBtnText").textContent = lang === "ru" ? "Далее" : "Келесі";
+      const isRu = lang === "ru";
+
+      // Header & Footer & Modal
+      document.getElementById("btnAllSlidesText").textContent = isRu ? "Все 12 слайдов" : "Барлық 12 бет";
+      document.getElementById("prevBtnText").textContent = isRu ? "Назад" : "Алдыңғы";
+      document.getElementById("nextBtnText").textContent = isRu ? "Далее" : "Келесі";
+      document.getElementById("overviewModalTitle").textContent = isRu ? "ASPAN Barber Shop — Все 12 слайдов" : "ASPAN Barber Shop — Барлық 12 бет";
+      document.getElementById("overviewCloseBtn").textContent = isRu ? "✕ Закрыть" : "✕ Жабу";
+
+      // Slide 01
+      document.getElementById("s1TopPill").textContent = isRu ? "• Лучший барбершоп Казахстана • Сеть в 5 городах" : "• Қазақстандағы үздік барбершоп • 5 қала желісі";
+      document.getElementById("s1Desc").textContent = isRu
+        ? "Новый стандарт мужского стиля: классическое мастерство, королевское бритьё, ASPAN ИИ-Советчик и безупречный сервис в 5 городах."
+        : "Ерлер стилінің жаңа стандарты: классикалық шеберлік, корольдік қырыну, ASPAN ИИ-Кеңесші және 5 қаладағы мінсіз сервис кеңістігі.";
+      document.getElementById("s1PromoChip").textContent = isRu ? "🎁 Скидка 20% на первый визит" : "🎁 Алғашқы келуге 20% жеңілдік";
+      document.getElementById("s1RatingLbl").textContent = isRu ? "рейтинг 2GIS и Яндекс" : "2GIS & Яндекс рейтингі";
+      document.getElementById("s1AddressChip").textContent = isRu ? "Алматы, просп. Абая, 40" : "Алматы, Абай даңғылы, 40";
+      document.getElementById("s1BookBtn").textContent = isRu ? "Записаться сейчас →" : "Қазір жазылу →";
+      document.getElementById("s1StartBtn").textContent = isRu ? "Начать презентацию →" : "Презентацияны бастау →";
+
+      // Slide 02
+      document.getElementById("s2Kicker").textContent = isRu ? "02 • СЕТЬ ИЗ 5 ГОРОДОВ • ИТОГО: 800 М² / 40 КРЕСЕЛ" : "02 • 5 ҚАЛА ЖЕЛІСІ • ЖАЛПЫ: 800 М² / 40 КРЕСЛО";
+      document.getElementById("s2Title").textContent = isRu ? "5 филиалов по Казахстану" : "Қазақстан бойынша 5 филиал";
+      document.getElementById("s2Lead").textContent = isRu
+        ? "Единый премиум-стандарт во всех 5 городах: в каждом филиале 160 м² пространства и 8 профессиональных кресел."
+        : "Барлық 5 қалада бірыңғай премиум стандарт: әр филиалда 160 м² аумақ және 8 кәсіби кресло.";
+      document.getElementById("s2RatingText").textContent = isRu ? "★ 5,0 рейтинг (2GIS и Яндекс)" : "★ 5,0 рейтинг (2GIS & Яндекс)";
+      document.getElementById("s2LblAddr").textContent = isRu ? "Адрес" : "Мекенжайы";
+      document.getElementById("s2LblArea").textContent = isRu ? "Площадь" : "Аумағы";
+      document.getElementById("s2LblChairs").textContent = isRu ? "Кресла" : "Кресло саны";
+      document.getElementById("s2ValChairs").textContent = isRu ? "8 кресел" : "8 кресло";
+      document.getElementById("s2BookCityBtn").textContent = isRu ? "Записаться в этот город →" : "Осы қалаға жазылу →";
+      document.getElementById("s2TeamTitle").textContent = isRu ? "КОМАНДА ФИЛИАЛА" : "ФИЛИАЛ КОМАНДАСЫ";
+      document.getElementById("s2TeamSub").textContent = isRu ? "4 сертифицированных мастера этого филиала:" : "Осы филиалдағы 4 сертификатталған шебер:";
+      document.getElementById("s2AllBarbersBtn").textContent = isRu ? "Смотреть всех 20 мастеров →" : "Барлық 20 шеберді көру →";
+
+      // Slide 03
+      document.getElementById("s3Kicker").textContent = isRu ? "03 • ПРОСТРАНСТВО И ЦИФРЫ" : "03 • КЕҢІСТІК ЖӘНЕ САНДАР";
+      document.getElementById("s3Title").textContent = isRu ? "Показатели доверия и качества" : "Сенім мен сапа көрсеткіштері";
+      document.getElementById("s3Lead").textContent = isRu
+        ? "Реальный масштаб сети ASPAN Barber Shop, рейтинг и преимущества для постоянных гостей."
+        : "ASPAN Barber Shop желісінің нақты ауқымы, рейтингі және клиенттерге арналған артықшылықтары.";
+      document.getElementById("s3M1Sub").textContent = isRu ? "Высший рейтинг" : "Жоғары рейтинг";
+      document.getElementById("s3M2Lbl").textContent = isRu ? "Территория стиля" : "Стиль аумағы";
+      document.getElementById("s3M2Sub").textContent = isRu ? "5 филиалов × 160 м²" : "5 × 160 м² филиал";
+      document.getElementById("s3M3Lbl").textContent = isRu ? "Проф. кресла" : "Кәсіби кресло";
+      document.getElementById("s3M3Sub").textContent = isRu ? "По 8 кресел в филиале" : "Әр филиалда 8 кресло";
+      document.getElementById("s3M4Lbl").textContent = isRu ? "Сеть городов" : "Қала желісі";
+      document.getElementById("s3M4Sub").textContent = isRu ? "По всему Казахстану" : "Қазақстан бойынша";
+      document.getElementById("s3M5Lbl").textContent = isRu ? "Кэшбэк бонус" : "Кешбэк бонус";
+      document.getElementById("s3M5Sub").textContent = isRu ? "С каждого визита" : "Әр келу сайын";
+      document.getElementById("s3F1Title").textContent = isRu ? "Удобная парковка" : "Арнайы автотұрақ";
+      document.getElementById("s3F1Desc").textContent = isRu ? "Комфортная и безопасная парковочная зона для гостей." : "Қонақтарға арналған ыңғайлы және қауіпсіз тұрақ аймағы.";
+      document.getElementById("s3F2Title").textContent = isRu ? "Премиум-оборудование" : "Премиум жабдықтар";
+      document.getElementById("s3F2Desc").textContent = isRu ? "Эргономичные барбер-кресла и стерильные профессиональные инструменты." : "Эргономикалық барбер креслолары мен стерильді кәсіби құралдар.";
+      document.getElementById("s3F3Title").textContent = isRu ? "Мужская атмосфера" : "Ерлер атмосферасы";
+      document.getElementById("s3F3Desc").textContent = isRu ? "Уютная lounge-зона, напитки и отдых с пользой для времени." : "Жайлы lounge аймақ, сусындар және уақытты тиімді өткізу.";
+
+      // Slide 04
+      document.getElementById("s4Kicker").textContent = isRu ? "04 • КАТЕГОРИИ МАСТЕРОВ" : "04 • ШЕБЕРЛЕР ДЕҢГЕЙЛЕРІ";
+      document.getElementById("s4Title").textContent = isRu ? "Три профессиональные категории" : "Үш кәсіби санат";
+      document.getElementById("s4Lead").textContent = isRu ? "Выберите категорию, чтобы сравнить специализацию и стоимость." : "Санатты таңдап, ерекшеліктері мен бағытын салыстырыңыз.";
+      document.getElementById("s4T1Kicker").textContent = isRu ? "01 КАТЕГОРИЯ • БАЗОВЫЙ ФОРМАТ" : "01 САНАТ • БАЗАЛЫҚ ФОРМАТ";
+      document.getElementById("s4T1Name").textContent = isRu ? "Стажёр" : "Тағылымдамашы";
+      document.getElementById("s4T1Desc").textContent = isRu
+        ? "Базовый уход, классические стрижки и гарантированное качество под прямым контролем старших мастеров."
+        : "Базалық күтім, классикалық шаш қию және аға шеберлердің тікелей бақылауындағы кепілдендірілген сапа.";
+      document.getElementById("s4T2Kicker").textContent = isRu ? "02 КАТЕГОРИЯ • ПОПУЛЯРНЫЙ СТАНДАРТ" : "02 САНАТ • ТАНЫМАЛ СТАНДАРТ";
+      document.getElementById("s4T2Name").textContent = isRu ? "Барбер" : "Барбер";
+      document.getElementById("s4T2Desc").textContent = isRu
+        ? "Современные техники фейда, кропа и классики, точное моделирование бороды по геометрии лица."
+        : "Заманауи фейд, кроп және классикалық қию техникалары, сақалды бет пішініне сай дәл геометриямен сәндеу.";
+      document.getElementById("s4T3Kicker").textContent = isRu ? "03 КАТЕГОРИЯ • VIP ЭКСПЕРТ" : "03 САНАТ • VIP САРАПШЫ";
+      document.getElementById("s4T3Name").textContent = isRu ? "Старший барбер" : "Аға барбер";
+      document.getElementById("s4T3Desc").textContent = isRu
+        ? "Сложные образы, королевское бритьё горячим полотенцем, SPA-программы и индивидуальный подбор стиля."
+        : "Күрделі стильдер, корольдік қырыну (ыстық орамал), SPA бағдарламалар және жеке образ таңдау сарапшысы.";
+      document.getElementById("s4SeeBarbersBtn").textContent = isRu ? "Смотреть мастеров →" : "Шеберлерді көру →";
+      selectTier(selectedTierIdx);
+
+      // Slide 05 & 06
+      document.getElementById("s5Kicker").textContent = isRu ? "05 • НАШИ МАСТЕРА (20 ПРОФЕССИОНАЛЬНЫХ БАРБЕРОВ)" : "05 • БІЗДІҢ ШЕБЕРЛЕР (20 КӘСІБИ БАРБЕР)";
+      document.getElementById("s5Title").textContent = isRu ? "Витрина команды из 5 городов" : "5 қаланың команда витринасы";
+      document.getElementById("s6Kicker").textContent = isRu ? "06 • МЕНЮ УСЛУГ (10 УСЛУГ)" : "06 • ҚЫЗМЕТТЕР МӘЗІРІ (10 ҚЫЗМЕТ)";
+      document.getElementById("s6Title").textContent = isRu ? "Барберские и SPA-услуги" : "Барберлік және SPA қызметтер";
+
+      // Slide 07
+      document.getElementById("s7Kicker").textContent = isRu ? "07 • ПРЕМИУМ КОСМЕТИКА И КОРЗИНА" : "07 • ПРЕМИУМ КОСМЕТИКА ЖӘНЕ СЕБЕТ";
+      document.getElementById("s7Title").textContent = isRu ? "Магазин мужского ухода & 10% Кэшбэк" : "Ерлер күтімі дүкені & 10% Кешбэк";
+      document.getElementById("s7CartTitle").textContent = isRu ? "🛍️ Моя корзина" : "🛍️ Менің себетім";
+      document.getElementById("s7ClearCartBtn").textContent = isRu ? "Очистить" : "Тазалау";
+      document.getElementById("s7LblTotal").textContent = isRu ? "Итого:" : "Жалпы сома:";
+      document.getElementById("s7LblBonus").textContent = isRu ? "✨ 10% Кэшбэк бонус:" : "✨ 10% Кешбэк бонус:";
+
+      // Slide 08
+      document.getElementById("s8Kicker").textContent = isRu ? "08 • ЦИФРОВАЯ ЭКОСИСТЕМА" : "08 • ЦИФРЛЫҚ ЭКОЖҮЙЕ";
+      document.getElementById("s8Title").textContent = isRu ? "ASPAN ИИ-Советчик & Telegram Бот" : "ASPAN ИИ-Кеңесші & Telegram Бот";
+      document.getElementById("s8AiCardTitle").textContent = isRu ? "✨ ASPAN ИИ-Советчик" : "✨ ASPAN ИИ-Кеңесші";
+      document.getElementById("s8AiStatus").textContent = isRu ? "● Онлайн • 24/7" : "● Онлайн • 24/7";
+      document.getElementById("s8AiOutput").innerHTML = isRu
+        ? "Привет! Я <strong>ASPAN ИИ-Советчик</strong>. Выберите один из вопросов ниже — я сразу подскажу стрижку, цены и длительность, косметику или условия скидки 20%."
+        : "Сәлем! Мен <strong>ASPAN ИИ-Кеңесшісімін</strong>. Төмендегі сұрақтардың бірін таңдаңыз — сізге шаш үлгісін, бағалар мен уақытты, косметиканы немесе 20% жеңілдік шартын бірден түсіндіріп беремін.";
+      document.getElementById("s8TgTitle").textContent = isRu ? "Telegram Бот" : "Telegram Бот";
+      document.getElementById("s8TgDesc").textContent = isRu
+        ? "Запишитесь в любой из 5 филиалов прямо в Telegram за 30 секунд без звонков."
+        : "Қоңырау шалмай-ақ Telegram ішінде 30 секундта кез келген 5 қаладағы филиалға жазылыңыз.";
+      document.getElementById("s8Tg1").textContent = isRu ? "✓ Мгновенный просмотр свободных окон и бронь" : "✓ Бос уақытты лезде көру және брондау";
+      document.getElementById("s8Tg2").textContent = isRu ? "✓ Автоматическое напоминание о визите" : "✓ Жазылу туралы автоматты еске салу";
+      document.getElementById("s8Tg3").textContent = isRu ? "✓ Проверка баланса 10% кэшбэка" : "✓ 10% кешбэк балансын тексеру";
+      document.getElementById("s8TgBtn").textContent = isRu ? "Открыть @aspan_barbershop_bot →" : "@aspan_barbershop_bot ашу →";
+      document.getElementById("s8AiCustomInput").placeholder = isRu ? "Введите вопрос (например: Астана, борода, фейд, цены)..." : "Сұрағыңызды жазыңыз (мысалы: Астана, сақал, фейд, баға)...";
+      document.getElementById("s8AiSendBtn").textContent = isRu ? "Спросить →" : "Сұрау →";
+      updateWorkspaceBadges();
+
+      // Slide 09
+      document.getElementById("s9Kicker").textContent = isRu ? "09 • ЛОЯЛЬНОСТЬ И ASPAN WALLET" : "09 • ЛОЯЛДЫЛЫҚ ЖӘНЕ ASPAN WALLET";
+      document.getElementById("s9Title").textContent = isRu ? "Личный кабинет, 10% Кэшбэк и Оплата" : "Жеке кабинет, 10% Кешбэк және Төлемдер";
+      document.getElementById("s9CalcTitle").textContent = isRu ? "Калькулятор 10% кэшбэка" : "10% Кешбэк калькуляторы";
+      document.getElementById("s9CalcSub").textContent = isRu ? "Выберите сумму чека, чтобы рассчитать начисляемые бонусы:" : "Қызмет немесе сатып алу сомасын таңдап, жиналатын бонусты есептеңіз:";
+      document.getElementById("s9LblCheck").textContent = isRu ? "Сумма чека:" : "Чек сомасы:";
+      document.getElementById("s9LblBonusTitle").textContent = isRu ? "Ваш бонус 10% кэшбэка:" : "Сіздің 10% кешбэк бонусыңыз:";
+      document.getElementById("s9LblBonusNote").textContent = isRu ? "Можно потратить на услуги при следующем визите" : "Келесі келуде қызметке жұмсауға болады";
+      document.getElementById("s9PayKicker").textContent = isRu ? "ASPAN WALLET И ПЛАТЁЖНЫЕ СИСТЕМЫ" : "ASPAN WALLET & ТӨЛЕМ ЖҮЙЕЛЕРІ";
+      document.getElementById("s9PayDesc").textContent = isRu ? "Онлайн-оплата в одно касание и автоматический электронный чек." : "Бір рет түрту арқылы онлайн төлем және автоматты электронды чек.";
+      document.getElementById("s9CabTitle").textContent = isRu ? "👤 Личный кабинет" : "👤 Жеке кабинет";
+      document.getElementById("s9CabDesc").textContent = isRu ? "История стрижек, избранные мастера и баланс бонусов 10%." : "Шаш қию тарихы, таңдаулы шеберлер және 10% бонус балансы.";
+      document.getElementById("s9AdmTitle").textContent = isRu ? "🛡️ Админ-режим" : "🛡️ Админ режимі";
+      document.getElementById("s9AdmDesc").textContent = isRu ? "Панель управления загрузкой, расписанием и услугами 5 филиалов." : "5 филиалдың жүктемесін, кестесін және қызметтерді басқару панелі.";
+      document.getElementById("s9PromoTitle").textContent = isRu ? "Промокод на подарочный воск" : "Сыйлық балауыз промокоды";
+      document.getElementById("s9PromoSub").textContent = isRu ? "Скопируйте и примените при записи" : "Көшіріп, жазылу кезінде қолданыңыз";
+      document.getElementById("s9CopyPromoBtn").textContent = isRu ? "ASPAN-WAX • Копировать" : "ASPAN-WAX • Көшіру";
+
+      // Slide 10
+      document.getElementById("s10Kicker").textContent = isRu ? "10 • ОТЗЫВЫ КЛИЕНТОВ • 5,0 ★" : "10 • КЛИЕНТТЕР ПІКІРІ • 5,0 ★";
+      document.getElementById("s10Title").textContent = isRu ? "Впечатления гостей и подарок ASPAN-WAX" : "Қонақтар әсері және ASPAN-WAX сыйлығы";
+      document.getElementById("s10Badge").textContent = isRu ? "🎁 Оставь отзыв — получи подарок" : "🎁 Пікір қалдыр — сыйлық ал";
+      document.getElementById("s10FormTitle").textContent = isRu ? "Оставить отзыв и получить ASPAN-WAX" : "Пікір қалдыру және ASPAN-WAX алу";
+      document.getElementById("s10FormSub").textContent = isRu ? "Напишите короткий отзыв, чтобы открыть промокод на бесплатный воск." : "Қысқаша пікіріңізді жазып, тегін балауызға арналған промокодты ашыңыз.";
+      document.getElementById("s10AuthorInput").placeholder = isRu ? "Ваше имя..." : "Аты-жөніңіз...";
+      document.getElementById("s10TextInput").placeholder = isRu ? "Поделитесь впечатлениями..." : "Әсеріңізбен бөлісіңіз...";
+      document.getElementById("s10SubmitBtn").textContent = isRu ? "Отправить отзыв и открыть промокод ★" : "Пікір жіберу және промокод ашу ★";
+      document.getElementById("s10PromoThanks").textContent = isRu ? "🎉 Спасибо! Ваш подарочный промокод:" : "🎉 Рақмет! Сыйлық промокодыңыз:";
+
+      // Slide 11
+      document.getElementById("s11Kicker").textContent = isRu ? "11 • ГИД ПО СТИЛЮ И FAQ" : "11 • СТИЛЬ ГИДІ ЖӘНЕ FAQ";
+      document.getElementById("s11Title").textContent = isRu ? "Полезные статьи и частые вопросы" : "Пайдалы мақалалар және Жиі қойылатын сұрақтар";
+
+      // Slide 12
+      document.getElementById("s12Kicker").textContent = isRu ? "12 • ОНЛАЙН-ЗАПИСЬ" : "12 • ОНЛАЙН ЖАЗЫЛУ";
+      document.getElementById("s12Title").textContent = isRu ? "До встречи в ASPAN Barber Shop" : "ASPAN Barber Shop-та кездескенше";
+      document.getElementById("s12Lead").textContent = isRu ? "Выберите город, услугу, мастера и удобное время для подтверждения записи." : "Қаланы, қызметті, шеберді және ыңғайлы уақытты таңдап, жазылуды растаңыз.";
+      document.getElementById("s12Card1Label").textContent = isRu ? "📍 Выбранный филиал (сеть из 5 городов)" : "📍 Таңдалған филиал (5 қала желісі)";
+      document.getElementById("s12Card2Label").textContent = isRu ? "📞 Ежедневно 10:00 – 21:00" : "📞 Күн сайын 10:00 – 21:00";
+      document.getElementById("s12TgLink").textContent = isRu ? "Telegram Бот" : "Telegram Бот";
+      document.getElementById("s12FormTitle").textContent = isRu ? "Форма онлайн-записи" : "Онлайн жазылу формасы";
+      document.getElementById("s12DiscountBadge").textContent = isRu ? "-20% первый визит" : "-20% алғашқы келу";
+      document.getElementById("s12LblCity").textContent = isRu ? "Город (5 филиалов • 160 м²)" : "Қала (5 филиал • 160 м²)";
+      document.getElementById("s12LblBarber").textContent = isRu ? "Мастер" : "Шебер";
+      document.getElementById("s12LblService").textContent = isRu ? "Услуга (+20% скидка)" : "Қызмет (+20% жеңілдік)";
+      document.getElementById("s12LblTime").textContent = isRu ? "Время (10:00 – 21:00)" : "Уақыт (10:00 – 21:00)";
+      document.getElementById("s12LblClient").textContent = isRu ? "Ваше имя / Телефон" : "Есіміңіз / Телефон";
+      document.getElementById("s12ConfirmBtn").textContent = isRu ? "Подтвердить запись ✓" : "Жазылуды растау ✓";
 
       updateLiveStatus();
       renderCityTabs();
@@ -1927,7 +2660,9 @@
       renderServicesSlide();
       renderCosmeticsSlide();
       renderAiChips();
-      initSlide12Form();
+      renderReviewsSlide();
+      renderGuideAndFaq();
+      initSlide12Form(true);
       goToSlide(currentSlide);
     }
 
@@ -1943,7 +2678,7 @@
       if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) return;
       if (e.key === "ArrowRight" || e.key === " ") changeSlide(1);
       if (e.key === "ArrowLeft") changeSlide(-1);
-      if (e.key === "Escape") document.getElementById("overviewModal").classList.remove("active");
+      if (e.key === "Escape") { document.getElementById("overviewModal").classList.remove("active"); closeWorkspaceModal(); }
     });
 
     /* Init */
@@ -1954,8 +2689,12 @@
     renderServicesSlide();
     renderCosmeticsSlide();
     renderAiChips();
-    initSlide12Form();
+    renderReviewsSlide();
+    renderGuideAndFaq();
+    initSlide12Form(false);
+    updateWorkspaceBadges();
     goToSlide(0);
+    if (lang !== "kk") setLang(lang);
   </script>
 </body>
 </html>
